@@ -1,8 +1,8 @@
 {
   "name": "Cat Game",
   "short_name": "Cat Game",
-  "start_url": "./cat_game.html",
-  "scope": "./",
+  "start_url": "./",
+. "scope": "./",
   "display": "fullscreen",
   "background_color": "#0d0b1e",
   "theme_color": "#0d0b1e",
