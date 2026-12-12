@@ -698,5 +698,81 @@ function toggleSound(){SET.sound=!SET.sound;saveAll();applyLang();}
 document.addEventListener('visibilitychange',function(){if(document.hidden)Music.target=0;else if(cur!=='scr_splash')Music.target=SET.music?0.35:0;});
 applyLang();
 </script>
-</body>
+</body><script>
+(function () {
+  var HS = 160;          // размер головы (пикселей плитки)
+  var SPEED = 30;        // скорость движения фона
+
+  /* Пиксельная морда кота: 16x14 клеток.
+     d — тёмный контур, b — шерсть, l — светлая шерсть,
+     p — розовое ушко, n — нос, w — белок, e — зрачок */
+  var M = [
+    ".dd..........dd.",
+    "ddpd........dpdd",
+    "dbbd........dbbd",
+    "dbbbd......dbbbd",
+    ".dbbbdddddbbbbd.",
+    ".dbbbbbbbbbbbbd.",
+    "dbbwwbbbbbbwwbbd",
+    "dbbeebbbbbbeebbd",
+    "dbbbbbbnnbbbbbbd",
+    ".dblbbbbddbbbld.",
+    ".dbbbbbbbbbbbbd.",
+    "..ddbbbbbbbbdd..",
+    "...dbbbbbbbbd...",
+    ".....dddddd....."
+  ];
+
+  /* Окрасы как у настоящих кошек */
+  var COATS = [
+    { b:'#e8863b', d:'#b95f1d', l:'#ffc98a' },  // рыжая
+    { b:'#9097a1', d:'#646a73', l:'#c9cfd7' },  // серая
+    { b:'#3b3b42', d:'#1f1f24', l:'#5c5c66' },  // чёрная
+    { b:'#f2ece1', d:'#c9bfae', l:'#ffffff' },  // белая
+    { b:'#d9c4a1', d:'#8f7350', l:'#efe0c6' },  // сиамская
+    { b:'#e8863b', d:'#2e2e33', l:'#ffffff' }   // трёхцветная
+  ];
+  var PINK='#f2a7b3', NOSE='#d96b7f', EYE='#22252b', WHITE='#ffffff';
+
+  function drawHead(g, x, y, k) {
+    var P = HS / 16, c = COATS[k];
+    g.save();
+    g.translate(x, y);
+    g.scale(1, 0.85);                       // сплющиваем голову
+    for (var r = 0; r < M.length; r++) {
+      var row = M[r];
+      for (var i = 0; i < 16 && i < row.length; i++) {
+        var ch = row[i];
+        if (ch === '.') continue;
+        g.fillStyle = ch==='b'?c.b : ch==='d'?c.d : ch==='l'?c.l
+                    : ch==='p'?PINK : ch==='n'?NOSE : ch==='w'?WHITE : EYE;
+        g.fillRect(i*P, r*P, P, P);
+      }
+    }
+    g.restore();
+  }
+
+  /* Плитка узора: два ряда голов вплотную, нижний сдвинут на полширины */
+  var tile = document.createElement('canvas');
+  tile.width = HS; tile.height = HS;
+  var t = tile.getContext('2d');
+  t.imageSmoothingEnabled = false;
+  function coatAt(i, j) { return ((i*7 + j*5) % COATS.length + COATS.length) % COATS.length; }
+  drawHead(t, 0, 0, coatAt(0, 0));                 // верхний ряд
+  drawHead(t, -HS/2, HS/2, coatAt(-1, 1));         // нижний ряд (край)
+  drawHead(t,  HS/2, HS/2, coatAt(0, 1));          // нижний ряд (центр)
+  drawHead(t,  HS/2, HS/2 - HS, coatAt(0, 1));     // заворот нижнего ряда наверх
+
+  /* Вешаем узор на фон страницы и запускаем движение влево под 45° */
+  var st = document.createElement('style');
+  st.textContent = '@keyframes catbg{from{background-position:0 0}to{background-position:-'+HS+'px '+HS+'px}}';
+  document.head.appendChild(st);
+
+  var body = document.body;
+  body.style.backgroundImage = 'url(' + tile.toDataURL() + ')';
+  body.style.backgroundRepeat = 'repeat';
+  body.style.backgroundSize = HS + 'px ' + HS + 'px';
+  body.style.animation = 'catbg ' + (HS/SPEED).toFixed(2) + 's linear infinite';
+})();
+</script>
 </html>
