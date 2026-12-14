@@ -1,163 +1,467 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="utf-8">
-  <title>CAT GAME</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="manifest" href="manifest.json">
-  <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body {
-      font-family: 'Press Start 2P', Arial, sans-serif;
-      background: #111;
-      color: white;
-      overflow: hidden;
-      position: relative;
-    }
-    .screen { display: none; position: absolute; width: 100%; height: 100%; }
-    .active { display: block; }
-    .btn {
-      padding: 15px 30px;
-      font-size: 18px;
-      border: none;
-      background: linear-gradient(145deg, #e8863b, #b0601f);
-      color: white;
-      cursor: pointer;
-      border-radius: 50px;
-      margin: 10px;
-      transition: all 0.3s;
-    }
-    .btn:hover { transform: scale(1.05); }
-    #gameCanvas { position: absolute; top: 0; left: 0; }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>CAT GAME — by flaykss27</title>
+<link rel="manifest" href="manifest.json">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}
+  html,body{width:100%;height:100%;overflow:hidden;background:#1b1420;color:#fff;
+    font-family:'Press Start 2P',monospace;touch-action:none}
+  .screen{position:fixed;inset:0;display:none;opacity:0;transition:opacity .35s;overflow:hidden}
+  .screen.active{display:block;opacity:1}
+  .center{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;width:92%}
+  h1{font-size:min(9vw,44px);letter-spacing:2px;color:#ffd34d;
+    text-shadow:4px 4px 0 #a3400f, 8px 8px 0 rgba(0,0,0,.4)}
+  h2{font-size:min(5.5vw,26px);color:#ffd34d;text-shadow:3px 3px 0 #7a3a10;margin-bottom:24px}
+  .btn{display:block;width:min(340px,80vw);margin:11px auto;padding:15px 8px;
+    font-family:inherit;font-size:min(4vw,16px);color:#fff;cursor:pointer;border:none;
+    border-radius:14px;background:linear-gradient(180deg,#ffa64d,#e0662a);
+    box-shadow:0 5px 0 #a3400f,0 9px 14px rgba(0,0,0,.45);
+    transition:transform .08s, box-shadow .08s, filter .2s}
+  .btn:active{transform:translateY(4px);box-shadow:0 1px 0 #a3400f}
+  .btn.blue{background:linear-gradient(180deg,#5db4ff,#2a6fd6);box-shadow:0 5px 0 #1c4a94,0 9px 14px rgba(0,0,0,.45)}
+  .btn.green{background:linear-gradient(180deg,#7ee06a,#3fa32c);box-shadow:0 5px 0 #27701a,0 9px 14px rgba(0,0,0,.45)}
+  .btn.gray{background:linear-gradient(180deg,#9aa0aa,#5c626c);box-shadow:0 5px 0 #3c4048,0 9px 14px rgba(0,0,0,.45)}
+  .btn.pulse{animation:pulse 1.6s infinite}
+  @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+  #hud{position:fixed;top:10px;left:10px;right:10px;display:none;
+    justify-content:space-between;font-size:min(3.4vw,13px);z-index:5;
+    text-shadow:2px 2px 0 #000;pointer-events:none}
+  #hud .right{display:flex;gap:8px;pointer-events:auto}
+  .hbtn{padding:10px 13px;font-size:min(4vw,15px);border:none;border-radius:10px;
+    background:#2e2438;box-shadow:0 4px 0 #171021;color:#ffd34d;cursor:pointer;font-family:inherit}
+  .hbtn:active{transform:translateY(3px);box-shadow:0 1px 0 #171021}
+  .hbtn.cd{filter:grayscale(1) brightness(.6)}
+  #cv{position:fixed;inset:0;display:none;touch-action:none}
+  #banner{position:fixed;left:50%;top:32%;transform:translate(-50%,-50%);font-size:min(7vw,30px);
+    color:#ffd34d;text-shadow:3px 3px 0 #a3400f;opacity:0;pointer-events:none;z-index:6;
+    transition:opacity .4s}
+  .shoprow{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.08);
+    border-radius:12px;padding:8px 12px;margin:8px auto;width:min(400px,88vw);text-align:left}
+  .shoprow canvas{border-radius:8px;image-rendering:pixelated;flex:none}
+  .shoprow .info{flex:1;font-size:min(3vw,11px);line-height:1.7}
+  .shoprow .info small{color:#bfb3cc;display:block;font-size:min(2.6vw,9px)}
+  .buy{padding:10px 12px;font-family:inherit;font-size:min(2.8vw,10px);border:none;border-radius:9px;
+    background:#ffd34d;color:#5a2c00;font-weight:bold;cursor:pointer;box-shadow:0 3px 0 #b98a10}
+  .buy:disabled{background:#6b6b6b;color:#333;box-shadow:0 3px 0 #444}
+  .buy.on{background:#7ee06a;color:#14420a;box-shadow:0 3px 0 #2c7a1c}
+  #codebox{display:flex;gap:8px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+  #codein{padding:11px;font-family:inherit;font-size:min(3.4vw,12px);border-radius:9px;
+    border:none;outline:none;width:min(180px,50vw);text-align:center;text-transform:uppercase}
+  .msg{color:#7ee06a;font-size:min(3vw,11px);min-height:16px;margin-top:10px}
+  .listbox{background:rgba(0,0,0,.35);border-radius:14px;padding:16px;width:min(420px,90vw);
+    margin:0 auto;font-size:min(3vw,11px);line-height:2;text-align:left}
+  .row{display:flex;justify-content:space-between;padding:7px 4px;border-bottom:1px dashed rgba(255,255,255,.2)}
+  .row span:last-child{color:#ffd34d}
+  .float{position:fixed;font-size:22px;opacity:.9;pointer-events:none;z-index:1;
+    animation:floaty linear infinite}
+  @keyframes floaty{from{transform:translateY(105vh) rotate(-14deg)}to{transform:translateY(-16vh) rotate(14deg)}}
+  .overlay{position:fixed;inset:0;background:rgba(12,6,20,.82);display:none;z-index:10;
+    align-items:center;justify-content:center;opacity:0;transition:opacity .3s}
+  .overlay.show{display:flex;opacity:1}
+  .panel{background:#241a30;border:4px solid #ffd34d;border-radius:18px;
+    padding:26px 22px;text-align:center;width:min(400px,90vw);
+    box-shadow:0 14px 40px rgba(0,0,0,.6)}
+  .panel h2{margin-bottom:16px}
+  .panel p{font-size:min(3.6vw,13px);line-height:1.9;margin-bottom:14px}
+  input[type=range]{width:80%;accent-color:#ffd34d;margin:8px 0}
+  .toggle{display:flex;justify-content:space-between;align-items:center;
+    font-size:min(3.4vw,12px);margin:14px 0}
+  #hurtflash{position:fixed;inset:0;background:red;opacity:0;pointer-events:none;z-index:9;
+    transition:opacity .15s}
+</style>
 </head>
 <body>
-  <!-- Заставка -->
-  <div id="scr_splash" class="screen active">
-    <div style="text-align: center; margin-top: 50vh; transform: translateY(-50%);">
-      <h1 style="font-size: 48px; margin-bottom: 20px;">CAT GAME</h1>
-      <p style="margin-bottom: 30px;">Приключения кота Филы</p>
-      <button class="btn" onclick="try{startMusic();go('menu')}catch(e){document.getElementById('scr_splash').style.display='none';document.getElementById('scr_menu').classList.add('active')}">▶ НАЧАТЬ</button>
+
+<!-- ЗАСТАВКА -->
+<div id="scr_splash" class="screen active">
+  <div class="center">
+    <h1 class="pulse">CAT GAME</h1>
+    <p style="font-size:min(3.4vw,13px);margin:18px 0 26px;color:#ffd9a0">Приключения кота Фили</p>
+    <button class="btn" onclick="startMusic();go('menu')">▶ НАЧАТЬ</button>
+  </div>
+</div>
+
+<!-- МЕНЮ -->
+<div id="scr_menu" class="screen">
+  <div class="center">
+    <h2>ГЛАВНОЕ МЕНЮ</h2>
+    <button class="btn" onclick="startGame('adv')">ПРИКЛЮЧЕНИЕ</button>
+    <button class="btn blue" onclick="startGame('single')">ОДИНОЧНАЯ ИГРА</button>
+    <button class="btn green" onclick="startGame('catch')">ЛОВЛЯ МЫШЕЙ</button>
+    <button class="btn gray" onclick="go('shop')">МАГАЗИН</button>
+    <button class="btn gray" onclick="go('settings')">НАСТРОЙКИ</button>
+    <button class="btn gray" onclick="go('help')">КАК ИГРАТЬ</button>
+    <button class="btn gray" onclick="renderHall();go('hall')">ЗАЛ СЛАВЫ</button>
+    <button class="btn gray" onclick="takeGift()">ПОДАРОК 🎁</button>
+  </div>
+</div>
+
+<!-- МАГАЗИН -->
+<div id="scr_shop" class="screen">
+  <div class="center">
+    <h2>МАГАЗИН</h2>
+    <div id="shoplist"></div>
+    <div id="codebox">
+      <input id="codein" placeholder="КОД" maxlength="10">
+      <button class="buy" onclick="applyCode()">OK</button>
     </div>
+    <div class="msg" id="shopmsg"></div>
+    <button class="btn gray" onclick="go('menu')">НАЗАД</button>
   </div>
+</div>
 
-  <!-- Главное меню -->
-  <div id="scr_menu" class="screen">
-    <div style="text-align: center; margin-top: 20vh;">
-      <h2>ГЛАВНОЕ МЕНЮ</h2>
-      <div style="display: flex; flex-direction: column; align-items: center; gap: 15px; margin-top: 30px;">
-        <button class="btn" onclick="go('adventure')">ПРИКЛЮЧЕНИЕ</button>
-        <button class="btn" onclick="go('single')">ОДИНОЧНАЯ ИГРА</button>
-        <button class="btn" onclick="go('catch')">ЛОВЛЯ МЫШЕЙ</button>
-        <button class="btn" onclick="go('shop')">МАГАЗИН</button>
-        <button class="btn" onclick="go('settings')">НАСТРОЙКИ</button>
-        <button class="btn" onclick="go('help')">КАК ИГРАТЬ</button>
-        <button class="btn" onclick="go('hall')">ЗАЛ СЛАВЫ</button>
-        <button class="btn" onclick="go('gift')">ПОДАРОК 🎁</button>
-      </div>
+<!-- НАСТРОЙКИ -->
+<div id="scr_settings" class="screen">
+  <div class="center">
+    <h2>НАСТРОЙКИ</h2>
+    <div class="listbox">
+      <div class="toggle"><span>🎵 Музыка</span><input type="range" id="volmusic" min="0" max="100" value="50" oninput="setMusicVol(this.value)"></div>
+      <div class="toggle"><span>🔊 Звуки</span><input type="range" id="volsfx" min="0" max="100" value="60" oninput="setSfxVol(this.value)"></div>
+      <div class="toggle"><span>📢 Показывать счёт</span><button class="buy" id="tghud" onclick="toggleHud()">ВКЛ</button></div>
     </div>
+    <button class="btn gray" style="margin-top:20px" onclick="go('menu')">НАЗАД</button>
   </div>
+</div>
 
-  <!-- Игровой экран -->
-  <div id="scr_game" class="screen">
-    <canvas id="gameCanvas" width="800" height="600"></canvas>
+<!-- КАК ИГРАТЬ -->
+<div id="scr_help" class="screen">
+  <div class="center">
+    <h2>КАК ИГРАТЬ</h2>
+    <div class="listbox">
+      🐱 Веди пальцем — Филя бегает за ним.<br>
+      🐭 Лови мышей: +1 🪙 и +10 очков.<br>
+      🐟 Редкая рыбка: +5 🪙 и +50 очков.<br>
+      🐕 Собаки опасны! Минус ❤️.<br>
+      ⚡ Ускорение — двойная скорость.<br>
+      🎁 Подарок — 50 монет раз в день.<br>
+      🏆 Рекорды сохраняются сами.
+    </div>
+    <button class="btn gray" style="margin-top:20px" onclick="go('menu')">НАЗАД</button>
   </div>
+</div>
 
-  <script src="game.js"></script>
+<!-- ЗАЛ СЛАВЫ -->
+<div id="scr_hall" class="screen">
+  <div class="center">
+    <h2>ЗАЛ СЛАВЫ 🏆</h2>
+    <div class="listbox" id="halllist"></div>
+    <button class="btn gray" style="margin-top:20px" onclick="go('menu')">НАЗАД</button>
+  </div>
+</div>
 
-  <script>
-    // Функция переключения экранов
-    function go(screen) {
-      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-      document.getElementById(`scr_${screen}`).classList.add('active');
-      if (screen === 'game') initGame();
-    }
+<!-- ИГРА -->
+<canvas id="cv"></canvas>
+<div id="hud">
+  <div id="hudl">❤️❤️❤️ x1</div>
+  <div class="right">
+    <button class="hbtn" id="b_boost" onclick="boost()">⚡</button>
+    <button class="hbtn" onclick="pauseGame()">⏸</button>
+  </div>
+</div>
+<div id="banner"></div>
+<div id="hurtflash"></div>
 
-    // Инициализация музыки
-    function startMusic() {
-      try {
-        const audio = new Audio('wholesome.mp3');
-        audio.volume = 0.5;
-        audio.loop = true;
-        audio.play().catch(e => console.log('Audio play failed:', e));
-      } catch (e) {
-        console.log('Music error:', e);
-      }
-    }
-  </script>
+<!-- ПАУЗА -->
+<div class="overlay" id="ov_pause">
+  <div class="panel">
+    <h2>ПАУЗА ⏸</h2>
+    <button class="btn green" onclick="resumeGame()">ПРОДОЛЖИТЬ</button>
+    <button class="btn gray" onclick="quitToMenu()">В МЕНЮ</button>
+  </div>
+</div>
 
-  <!-- Скрипт фона с котами -->
-  <script>
-(function () {
-  var HS = 200, SPEED = 30;
+<!-- ИГРА ОКОНЧЕНА -->
+<div class="overlay" id="ov_over">
+  <div class="panel">
+    <h2>ИГРА ОКОНЧЕНА</h2>
+    <p id="overstats"></p>
+    <button class="btn green" onclick="restartGame()">ЕЩЁ РАЗ</button>
+    <button class="btn gray" onclick="quitToMenu()">В МЕНЮ</button>
+  </div>
+</div>
 
-  /* Морда кота 16x15: d контур, b шерсть, l щёчки, h пятно на лбу,
-     p розовое ушко, w белок, e зрачок, n нос */
-  var M = [
-    "...dd......dd...",
-    "..ddpd....dpdd..",
-    ".dbppbd..dbppbd.",
-    ".dbbbbd..dbbbbd.",
-    ".ddbbbbddbbbbdd.",
-    "dbbbhhbbbbhhbbbd",
-    "dbbwwwwbbwwwwbbd",
-    "dbbweebbbbeewbbd",
-    "dblbbbbbbbbbblbd",
-    "dbbbbbbnnbbbbbbd",
-    "dblbbbbnnbbbblbd",
-    ".dbblbbbbbblbbd.",
-    "..dbbbbbbbbbbd..",
-    "...dbbbddbbbd...",
-    "....dddddddd...."
-  ];
-
-  var COATS = [
-    { b:'#f0954f', d:'#b0601f', l:'#ffd9a0', h:'#ffb84d' },
-    { b:'#a8b0ba', d:'#6b727c', l:'#dde2e8', h:'#c5ccd4' },
-    { b:'#4a4a52', d:'#232328', l:'#6e6e78', h:'#5c5c66' },
-    { b:'#f7f2e9', d:'#c9bfae', l:'#ffffff', h:'#fffdf5' },
-    { b:'#e6d2b0', d:'#8f7350', l:'#f7ecd8', h:'#f0e0c2' },
-    { b:'#f0954f', d:'#2e2e33', l:'#ffffff', h:'#3b3b42' }
-  ];
-  var PINK='#ffb3c1', NOSE='#e0708a', WHITE='#ffffff', PUPIL='#1d2026';
-
-  function drawHead(g, x, y, k) {
-    var P = HS / 16, c = COATS[k];
-    g.save();
-    g.translate(x, y);
-    g.scale(1, 0.85);
-    for (var r = 0; r < M.length; r++)
-      for (var i = 0; i < 16; i++) {
-        var ch = M[r][i];
-        if (ch === '.') continue;
-        g.fillStyle = ch==='b'?c.b : ch==='d'?c.d : ch==='l'?c.l
-                    : ch==='h'?c.h : ch==='p'?PINK : ch==='n'?NOSE
-            : ch==='w'?WHITE : PUPIL;
-        g.fillRect(i*P, r*P, P, P);
-      }
-    g.restore();
-  }
-
-  var tile = document.createElement('canvas');
-  tile.width = HS; tile.height = HS;
-  var t = tile.getContext('2d');
-  t.imageSmoothingEnabled = false;
-  function coatAt(i, j) { return ((i*7 + j*5) % COATS.length + COATS.length) % COATS.length; }
-  drawHead(t, 0, 0, coatAt(0, 0));
-  drawHead(t, -HS/2, HS/2, coatAt(-1, 1));
-  drawHead(t,  HS/2, HS/2, coatAt(0, 1));
-  drawHead(t,  HS/2, HS/2 - HS, coatAt(0, 1));
-
-  var st = document.createElement('style');
-  st.textContent = '@keyframes catbg{from{background-position:0 0}to{background-position:-'+HS+'px '+HS+'px}}';
+<script>
+/* ================= ФОН: ковёр котов 45 градусов ================= */
+(function(){
+  var HS=200,SPEED=30;
+  var M=["...dd......dd...","..ddpd....dpdd..",".dbppbd..dbppbd.",".dbbbbd..dbbbbd.",
+    ".ddbbbbddbbbbdd.","dbbbhhbbbbhhbbbd","dbbwwwwbbwwwwbbd","dbbweebbbbeewbbd",
+    "dblbbbbbbbbbblbd","dbbbbbbnnbbbbbbd","dblbbbbnnbbbblbd",".dbblbbbbbblbbd.",
+    "..dbbbbbbbbbbd..","...dbbbddbbbd...","....dddddddd...."];
+  var COATS=[
+    {b:'#f0954f',d:'#b0601f',l:'#ffd9a0',h:'#ffb84d'},{b:'#a8b0ba',d:'#6b727c',l:'#dde2e8',h:'#c5ccd4'},
+    {b:'#4a4a52',d:'#232328',l:'#6e6e78',h:'#5c5c66'},{b:'#f7f2e9',d:'#c9bfae',l:'#ffffff',h:'#fffdf5'},
+    {b:'#e6d2b0',d:'#8f7350',l:'#f7ecd8',h:'#f0e0c2'},{b:'#f0954f',d:'#2e2e33',l:'#ffffff',h:'#3b3b42'}];
+  var PINK='#ffb3c1',NOSE='#e0708a',WHITE='#ffffff',PUPIL='#1d2026';
+  window.__M=M; window.__COATS=COATS; window.__extras={PINK,NOSE,WHITE,PUPIL};
+  function drawHead(g,x,y,k){
+    var P=HS/16,c=COATS[k];g.save();g.translate(x,y);g.scale(1,0.85);
+    for(var r=0;r<M.length;r++)for(var i=0;i<16;i++){var ch=M[r][i];if(ch==='.')continue;
+      g.fillStyle=ch==='b'?c.b:ch==='d'?c.d:ch==='l'?c.l:ch==='h'?c.h:ch==='p'?PINK:ch==='n'?NOSE:ch==='w'?WHITE:PUPIL;
+      g.fillRect(i*P,r*P,P,P);}g.restore();}
+  var tile=document.createElement('canvas');tile.width=HS;tile.height=HS;
+  var t=tile.getContext('2d');t.imageSmoothingEnabled=false;
+  function coatAt(i,j){return ((i*7+j*5)%COATS.length+COATS.length)%COATS.length;}
+  drawHead(t,0,0,coatAt(0,0));drawHead(t,-HS/2,HS/2,coatAt(-1,1));
+  drawHead(t,HS/2,HS/2,coatAt(0,1));drawHead(t,HS/2,HS/2-HS,coatAt(0,1));
+  var st=document.createElement('style');
+  st.textContent='@keyframes catbg{from{background-position:0 0}to{background-position:-'+HS+'px '+HS+'px}}';
   document.head.appendChild(st);
-
-  var body = document.body;
-  body.style.backgroundImage = 'url(' + tile.toDataURL() + ')';
-  body.style.backgroundRepeat = 'repeat';
-  body.style.backgroundSize = HS + 'px ' + HS + 'px';
-  body.style.animation = 'catbg ' + (HS/SPEED).toFixed(2) + 's linear infinite';
+  document.body.style.backgroundImage='url('+tile.toDataURL()+')';
+  document.body.style.backgroundRepeat='repeat';
+  document.body.style.backgroundSize=HS+'px '+HS+'px';
+  document.body.style.animation='catbg '+(HS/SPEED).toFixed(2)+'s linear infinite';
+  window.drawHeadPx=drawHead;
 })();
-  </script>
+
+/* ================= ЭКРАНЫ ================= */
+function go(s){
+  document.querySelectorAll('.screen').forEach(function(e){e.classList.remove('active')});
+  document.getElementById('scr_'+s).classList.add('active');
+}
+function startMusic(){
+  try{
+    if(!window.__mu){window.__mu=new Audio('wholesome.mp3');window.__mu.loop=true;
+      window.__mu.volume=0;window.__mu.play().catch(function(){});}
+    if(window.__mu.paused)window.__mu.play().catch(function(){});
+    var iv=setInterval(function(){if(window.__mu.volume<0.5){window.__mu.volume=Math.min(0.5,window.__mu.volume+0.03);}else clearInterval(iv);},100);
+  }catch(e){}
+}
+function setMusicVol(v){try{window.__mu.volume=v/100;}catch(e){}}
+function setSfxVol(v){window.__sfx=v/100;}
+window.__sfx=0.6;
+function beep(f,d,type){
+  try{var a=window.__ac||(window.__ac=new (window.AudioContext||window.webkitAudioContext)());
+    var o=a.createOscillator(),g=a.createGain();o.type=type||'square';o.frequency.value=f;
+    g.gain.value=0.15*window.__sfx;o.connect(g);g.connect(a.destination);
+    o.start();g.gain.exponentialRampToValueAtTime(0.001,a.currentTime+d);o.stop(a.currentTime+d);}catch(e){}
+}
+
+/* ================= ДАННЫЕ ================= */
+var SKINS=[
+  {id:'ryzhik',name:'Рыжик',price:0,c:0},
+  {id:'dymok',name:'Дымок',price:30,c:1},
+  {id:'noch',name:'Ночь',price:50,c:2},
+  {id:'snejok',name:'Снежок',price:70,c:3},
+  {id:'sonya',name:'Соня',price:100,c:4},
+  {id:'patron',name:'Патрон',price:0,code:'FILYA',c:5},
+  {id:'angel',name:'Ангел',price:0,code:'SPASIBO',c:3}
+];
+var G=load();
+function load(){
+  try{
+    return {coins:+localStorage.cg_coins||0,fish:+localStorage.cg_fish||0,
+      owned:JSON.parse(localStorage.cg_owned||'["ryzhik"]'),
+      skin:localStorage.cg_skin||'ryzhik',hud:true,
+      best:JSON.parse(localStorage.cg_best||'[]'),
+      gift:localStorage.cg_gift||''};
+  }catch(e){return {coins:0,fish:0,owned:['ryzhik'],skin:'ryzhik',hud:true,best:[],gift:''};}
+}
+function save(){try{
+  localStorage.cg_coins=G.coins;localStorage.cg_fish=G.fish;
+  localStorage.cg_owned=JSON.stringify(G.owned);localStorage.cg_skin=G.skin;
+  localStorage.cg_best=JSON.stringify(G.best);localStorage.cg_gift=G.gift;
+}catch(e){}}
+
+/* ================= МАГАЗИН ================= */
+function renderShop(){
+  var el=document.getElementById('shoplist');el.innerHTML='';
+  SKINS.forEach(function(s){
+    var row=document.createElement('div');row.className='shoprow';
+    var pv=document.createElement('canvas');pv.width=64;pv.height=56;
+    var ctx=pv.getContext('2d');ctx.imageSmoothingEnabled=false;
+    var old=window.HS;window.HS=64;drawHeadPx(ctx,0,0,s.c);window.HS=old;
+    var info=document.createElement('div');info.className='info';
+    info.innerHTML='<b>'+s.name+'</b><small>'+(s.price===0?'бесплатно':s.price+' 🪙')+(s.code?' · код '+s.code:'')+'</small>';
+    var b=document.createElement('button');b.className='buy';
+    var owned=G.owned.indexOf(s.id)>=0;
+    if(G.skin===s.id){b.textContent='✓';b.classList.add('on');b.disabled=true;}
+    else if(owned){b.textContent='НАДЕТЬ';b.onclick=function(){G.skin=s.id;save();renderShop();beep(660,.1);};}
+    else{s.price===0?(b.textContent='ВЗЯТЬ',b.onclick=function(){G.owned.push(s.id);G.skin=s.id;save();renderShop();beep(880,.12);}):
+      (b.textContent='КУПИТЬ',b.disabled=G.coins<s.price,
+       b.onclick=function(){if(G.coins>=s.price){G.coins-=s.price;G.owned.push(s.id);G.skin=s.id;save();renderShop();beep(990,.15);showShopMsg('Куплено: '+s.name+'!');}});}
+    row.appendChild(pv);row.appendChild(info);row.appendChild(b);el.appendChild(row);
+  });
+}
+function showShopMsg(t){var m=document.getElementById('shopmsg');m.textContent=t;setTimeout(function(){m.textContent='';},2500);}
+function applyCode(){
+  var v=document.getElementById('codein').value.trim().toUpperCase();
+  var s=SKINS.find(function(x){return x.code===v;});
+  if(s&&G.owned.indexOf(s.id)<0){G.owned.push(s.id);G.skin=s.id;save();renderShop();beep(1200,.2);showShopMsg('Скин '+s.name+' открыт!');}
+  else if(s)showShopMsg('Уже открыт!');
+  else{beep(180,.25);showShopMsg('Неверный код');}
+}
+function takeGift(){
+  var today=new Date().toDateString();
+  if(G.gift===today){alert('Подарок уже получен! Возвращайся завтра 🎁');return;}
+  G.gift=today;G.coins+=50;save();beep(1040,.3);alert('Получено 50 🪙! Заходи завтра!');
+}
+
+/* ================= ЗАЛ СЛАВЫ ================= */
+function renderHall(){
+  var el=document.getElementById('halllist');
+  el.innerHTML=G.best.length?'':'Пока пусто. Побей первую мышь!';
+  G.best.forEach(function(r,i){
+    var d=document.createElement('div');d.className='row';
+    d.innerHTML='<span>'+(i+1)+'. '+r.mode+'</span><span>'+r.score+' оч.</span>';
+    el.appendChild(d);
+  });
+}
+
+/* ================= НАСТРОЙКИ ================= */
+function toggleHud(){G.hud=!G.hud;save();
+  document.getElementById('tghud').textContent=G.hud?'ВКЛ':'ВЫКЛ';
+  document.getElementById('hud').style.display=G.hud&&playing?'flex':'none';}
+
+/* ================= ИГРА ================= */
+var cv,ctx,playing=false,paused=false,raf=0;
+var P,E,parts,level,elapsed,spawnT,dogT,mode,score,health,best_,catchLeft,boostT,boostCd;
+function startGame(m){
+  mode=m;score=0;health=3;level=1;elapsed=0;spawnT=0;dogT=0;boostT=0;boostCd=0;
+  catchLeft=60;parts=[];E=[];
+  P={x:innerWidth/2,y:innerHeight/2,tx:innerWidth/2,ty:innerHeight/2,sp:260};
+  cv=document.getElementById('cv');cv.width=innerWidth;cv.height=innerHeight;
+  ctx=cv.getContext('2d');ctx.imageSmoothingEnabled=false;
+  document.querySelectorAll('.screen').forEach(function(e){e.classList.remove('active')});
+  cv.style.display='block';document.getElementById('hud').style.display=G.hud?'flex':'none';
+  playing=true;paused=false;
+  updHud();banner('СТАРТ!');beep(880,.15);
+  cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);
+}
+function restartGame(){document.getElementById('ov_over').classList.remove('show');startGame(mode);}
+function quitToMenu(){playing=false;paused=false;
+  document.getElementById('ov_pause').classList.remove('show');
+  document.getElementById('ov_over').classList.remove('show');
+  cv.style.display='none';document.getElementById('hud').style.display='none';
+  go('menu');}
+function pauseGame(){if(!playing)return;paused=true;document.getElementById('ov_pause').classList.add('show');}
+function resumeGame(){paused=false;document.getElementById('ov_pause').classList.remove('show');}
+function boost(){if(boostCd>0||!playing||paused)return;boostT=5;boostCd=12;beep(1200,.2);
+  var b=document.getElementById('b_boost');b.classList.add('cd');}
+function banner(t){var b=document.getElementById('banner');b.textContent=t;b.style.opacity=1;
+  setTimeout(function(){b.style.opacity=0;},1300);}
+function updHud(){
+  var h='';for(var i=0;i<3;i++)h+=i<health?'❤️':'🖤';
+  document.getElementById('hudl').textContent=h+' x1  🪙'+G.coins+' 🐟'+G.fish+'  ⭐'+score;
+  if(mode==='catch'){document.getElementById('hudl').textContent='⏱'+Math.ceil(catchLeft)+'  🪙'+G.coins+'  ⭐'+score;}
+}
+function spawn(){
+  var r=Math.random();
+  if(r<0.78)E.push({t:'m',x:Math.random()<.5?-40:innerWidth+40,y:60+Math.random()*(innerHeight-160),
+    vx:(Math.random()-.5)*160,vy:(Math.random()-.5)*160,ph:Math.random()*6});
+  else if(r<0.90)E.push({t:'f',x:Math.random()<.5?-40:innerWidth+40,y:60+Math.random()*(innerHeight-160),
+    vx:(Math.random()-.5)*220,vy:(Math.random()-.5)*220});
+  else if(mode!=='catch')E.push({t:'d',x:Math.random()<.5?-50:innerWidth+50,y:60+Math.random()*(innerHeight-160),
+    vx:0,vy:0});
+}
+function burst(x,y,col,n){
+  for(var i=0;i<n;i++)parts.push({x:x,y:y,vx:(Math.random()-.5)*260,vy:(Math.random()-.5)*260,
+    life:1,col:col});
+}
+function loop(ts){
+  if(!playing)return;
+  if(!paused){update(1/60);}
+  draw();
+  raf=requestAnimationFrame(loop);
+}
+function update(dt){
+  elapsed+=dt;
+  if(mode==='catch'){catchLeft-=dt;if(catchLeft<=0){gameOver();return;}}
+  var speedMul=1+(mode==='single'?0.5:0)+(level-1)*0.15;
+  var need=20;
+  if(mode==='adv'&&elapsed>=level*need){level++;banner('УРОВЕНЬ '+level+'!');beep(740,.25);beep(990,.25);}
+  spawnT-=dt;
+  if(spawnT<=0){spawn();spawnT=Math.max(.25,1.1/ speedMul);}
+  if(boostT>0)boostT-=dt;
+  if(boostCd>0){boostCd-=dt;if(boostCd<=0)document.getElementById('b_boost').classList.remove('cd');}
+  var sp=P.sp*(boostT>0?2:1);
+  var dx=P.tx-P.x,dy=P.ty-P.y,dist=Math.hypot(dx,dy);
+  if(dist>4){P.x+=dx/dist*Math.min(sp*dt,dist);P.y+=dy/dist*Math.min(sp*dt,dist);}
+  E.forEach(function(e){
+    if(e.t==='d'){
+      var ddx=P.x-e.x,ddy=P.y-e.y,dd=Math.hypot(ddx,ddy)||1;
+      e.x+=ddx/dd*90*speedMul*dt;e.y+=ddy/dd*90*speedMul*dt;
+    }else{
+      e.ph+=dt*3;
+      if(Math.random()<.01){e.vx=(Math.random()-.5)*200*speedMul;e.vy=(Math.random()-.5)*200*speedMul;}
+      e.x+=e.vx*dt;e.y+=e.vy*dt;
+      if(e.x<-70||e.x>innerWidth+70||e.y<-70||e.y>innerHeight+70)e.dead=true;
+    }
+    if(Math.hypot(e.x-P.x,e.y-P.y)<46){
+      if(e.t==='m'){e.dead=true;score+=10;G.coins++;burst(e.x,e.y,'#c9a06a',12);beep(660,.08);}
+      else if(e.t==='f'){e.dead=true;score+=50;G.coins+=5;G.fish++;burst(e.x,e.y,'#7ec8ff',16);beep(990,.12);}
+      else if(e.t==='d'&&boostT<=0){health--;updHud();burst(P.x,P.y,'#ff4040',18);beep(140,.3);
+        var f=document.getElementById('hurtflash');f.style.opacity=.45;setTimeout(function(){f.style.opacity=0;},180);
+        if(health<=0){gameOver();return;}}
+    }
+  });
+  E=E.filter(function(e){return !e.dead;});
+  parts.forEach(function(p){p.x+=p.vx*dt;p.y+=p.vy*dt;p.life-=dt*1.6;p.vy+=300*dt;});
+  parts=parts.filter(function(p){return p.life>0;});
+  updHud();
+}
+function gameOver(){
+  playing=false;save();
+  var rec=G.best.find(function(r){return r.mode===modeName(mode);});
+  if(!rec||score>rec.score){G.best.push({mode:modeName(mode),score:score});
+    G.best.sort(function(a,b){return b.score-a.score});G.best=G.best.slice(0,5);save();best_='НОВЫЙ РЕКОРД!';}
+  else best_='';
+  document.getElementById('overstats').innerHTML='⭐ Очки: '+score+'<br>🪙 Монеты: '+G.coins+
+    (best_?'<br><span style="color:#ffd34d">'+best_+'</span>':'');
+  document.getElementById('ov_over').classList.add('show');beep(200,.5,'sawtooth');
+}
+function modeName(m){return m==='adv'?'Приключение':m==='single'?'Одиночная':'Ловля мышей';}
+function draw(){
+  ctx.clearRect(0,0,cv.width,cv.height);
+  ctx.fillStyle='rgba(20,14,28,.55)';ctx.fillRect(0,0,cv.width,cv.height);
+  E.forEach(function(e){
+    var s=e.t==='d'?64:40;
+    drawHeadPx(ctx,e.x-s/2,e.y-s/2,e.t==='d'?5:Math.floor((e.x+e.y)/80)%6);
+    if(e.t==='m'){ctx.fillStyle='#9a8fbd';ctx.fillRect(e.x-s/2,e.y+s/2-4,s,4);}
+    if(e.t==='d'){ctx.fillStyle='#fff';ctx.font='22px monospace';ctx.fillText('❗',e.x+16,e.y-24);}
+  });
+  parts.forEach(function(p){ctx.globalAlpha=p.life;ctx.fillStyle=p.col;
+    ctx.fillRect(p.x,p.y,6,6);ctx.globalAlpha=1;});
+  var cs=76;drawHeadPx(ctx,P.x-cs/2,P.y-cs/2,skinCoat());
+  if(boostT>0){ctx.strokeStyle='#ffd34d';ctx.lineWidth=3;
+    ctx.strokeRect(P.x-cs/2-6,P.y-cs/2-6,cs+12,cs+12);}
+  if(mode==='catch'){ctx.fillStyle='#ffd34d';ctx.font='18px "Press Start 2P", monospace';
+    ctx.textAlign='center';ctx.fillText('⏱ '+Math.ceil(catchLeft),cv.width/2,40);ctx.textAlign='left';}
+}
+function skinCoat(){var s=SKINS.find(function(x){return x.id===G.skin;});return s?s.c:0;}
+/* управление */
+addEventListener('pointermove',function(e){if(playing&&!paused){P.tx=e.clientX;P.ty=e.clientY;}});
+addEventListener('pointerdown',function(e){if(playing&&!paused){P.tx=e.clientX;P.ty=e.clientY;}});
+addEventListener('keydown',function(e){
+  if(!playing||paused)return;var st=46;
+  if(e.key==='ArrowLeft')P.tx-=st;if(e.key==='ArrowRight')P.tx+=st;
+  if(e.key==='ArrowUp')P.ty-=st;if(e.key==='ArrowDown')P.ty+=st;});
+addEventListener('resize',function(){if(cv){cv.width=innerWidth;cv.height=innerHeight;}});
+
+/* ================= ЛЕТАЮЩИЕ ДЕКОРАЦИИ ================= */
+(function(){
+  var em=['🐾','🧶','🐟','⭐'];
+  for(var i=0;i<10;i++){
+    var d=document.createElement('div');d.className='float';
+    d.textContent=em[i%em.length];
+    d.style.left=(Math.random()*96)+'vw';
+    d.style.animationDuration=(9+Math.random()*10)+'s';
+    d.style.animationDelay=(-Math.random()*14)+'s';
+    d.style.fontSize=(14+Math.random()*18)+'px';
+    document.body.appendChild(d);
+  }
+})();
+
+/* подпись автора в меню */
+(function(){var f=document.createElement('div');
+  f.style.cssText='position:fixed;bottom:12px;width:100%;text-align:center;font-size:min(2.6vw,9px);color:#bfb3cc;z-index:2';
+  f.textContent='by flaykss27 🐾 · 🪙'+G.coins;
+  f.id='sig';document.body.appendChild(f);})();
+setInterval(function(){var s=document.getElementById('sig');if(s)s.textContent='by flaykss27 🐾 · 🪙'+G.coins;},2000);
+</script>
 </body>
 </html>
