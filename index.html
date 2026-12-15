@@ -15,8 +15,8 @@
         .progress-bar-container { width: 80%; height: 10px; background: #333; margin-top: 20px; border-radius: 5px; overflow: hidden; }
         .progress-bar-fill { width: 0%; height: 100%; background: var(--accent); transition: width 0.1s linear; }
         
-        /* Анимация мордочки */
-        .cat-face { width: 64px; height: 64px; margin-bottom: 15px; animation: spin 1.2s linear infinite; }
+        /* Анимация головы кота Фили (фон меню) */
+        .cat-face { width: 64px; height: 64px; margin-bottom: 15px; animation: spin 2.5s linear infinite; pointer-events: none; }
         .cat-face div { width: 100%; height: 100%; background: radial-gradient(circle at 30% 30%, #ff8844, #d05020); border-radius: 50%; position: relative; }
         .cat-face div::before, .cat-face div::after { content: ''; position: absolute; width: 12px; height: 12px; background: #fff; border-radius: 50%; }
         .cat-face div::before { top: 22px; left: 14px; box-shadow: 4px 0 0 #000; }
@@ -572,26 +572,70 @@ function rectIntersect(r1, r2) {
 
 function endGame(win) {
     gameState.running = false;
-    document.getElementById('cv').style.display = 'none';
-    document.getElementById('hud').style.display = 'none';
-    document.body.classList.remove('ingame');
-    
-    const overlay = win ? document.getElementById('ov_win') : document.getElementById('ov_over');
-    overlay.classList.add('show');
-    document.getElementById('winstats').textContent = `Время: ${gameState.time}, Счёт: ${gameState.score}`;
-    document.getElementById('overstats').textContent = `Время вышло! Счёт: \${gameState.score}`;
-    
     if (win) {
-        // Разблокировка следующего уровня
-        const nextLvlId = gameState.level.id + 1;
-        const nextLocIdx = LOCATIONS.findIndex(l => l.id === gameState.loc.id);
-        if (nextLvlId <= 10) {
-            LOCATIONS[nextLocIdx].levels[nextLvlId - 1].done = true;
-        } else if (nextLocIdx < LOCATIONS.length - 1) {
-            LOCATIONS[nextLocIdx + 1].levels.done = true;
-        }
-        save();
+        document.getElementById('ov_win').classList.add('show');
+        document.getElementById('winstats').textContent = `Счёт: ${gameState.score} | Время: ${gameState.level.time - gameState.time} сек`;
+    } else {
+        document.getElementById('ov_over').classList.add('show');
+        document.getElementById('overstats').textContent = `Счёт: ${gameState.score} | Осталось мышей: ${gameState.mice.filter(m => m.active).length}`;
     }
+}
+
+function restartGame() {
+    startLevel(gameState.loc, gameState.level);
+    document.getElementById('ov_over').classList.remove('show');
+}
+
+function quitToMenu() {
+    document.body.classList.remove('ingame');
+    document.getElementById('hud').style.display = 'none';
+    document.getElementById('cv').style.display = 'none';
+    go('scr_menu');
+    document.getElementById('ov_win').classList.remove('show');
+    document.getElementById('ov_over').classList.remove('show');
+}
+
+function pauseGame() {
+    gameState.paused = !gameState.paused;
+    if (gameState.paused) {
+        document.getElementById('ov_pause').classList.add('show');
+    } else {
+        document.getElementById('ov_pause').classList.remove('show');
+    }
+}
+
+function resumeGame() {
+    gameState.paused = false;
+    document.getElementById('ov_pause').classList.remove('show');
+}
+
+function nextLevel() {
+    const nextLvlIdx = gameState.level.id;
+    const nextLocIdx = LOCATIONS.findIndex(l => l.id === gameState.loc.id);
+    const nextLvl = LOCATIONS[nextLocIdx].levels[nextLvlIdx];
+    if (nextLvl) {
+        startLevel(gameState.loc, nextLvl);
+        document.getElementById('ov_win').classList.remove('show');
+    } else {
+        // Переход к следующей локации или финал
+        alert('Поздравляем! Вы прошли все уровни этой локации.');
+        quitToMenu();
+    }
+}
+
+function closeStory() {
+    document.getElementById('ov_story').classList.remove('show');
+}
+
+function boost() {
+    // Временное ускорение
+    gameState.player.spd *= 1.5;
+    setTimeout(() => { gameState.player.spd /= 1.5; }, 3000);
+}
+
+function startCatch() {
+    // Заглушка для режима "Ловля мышей"
+    alert('Режим "Ловля мышей" в разработке!');
 }
 </script>
 </body>
