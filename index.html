@@ -15,6 +15,17 @@
         .progress-bar-container { width: 80%; height: 10px; background: #333; margin-top: 20px; border-radius: 5px; overflow: hidden; }
         .progress-bar-fill { width: 0%; height: 100%; background: var(--accent); transition: width 0.1s linear; }
         
+        /* Анимация мордочки */
+        .cat-face { width: 64px; height: 64px; margin-bottom: 15px; animation: spin 1.2s linear infinite; }
+        .cat-face div { width: 100%; height: 100%; background: radial-gradient(circle at 30% 30%, #ff8844, #d05020); border-radius: 50%; position: relative; }
+        .cat-face div::before, .cat-face div::after { content: ''; position: absolute; width: 12px; height: 12px; background: #fff; border-radius: 50%; }
+        .cat-face div::before { top: 22px; left: 14px; box-shadow: 4px 0 0 #000; }
+        .cat-face div::after { top: 22px; right: 14px; box-shadow: -4px 0 0 #000; }
+        .cat-face div::after::before { content: ''; position: absolute; width: 4px; height: 4px; background: #000; border-radius: 50%; top: 4px; left: 4px; }
+        .cat-face div::after::after { content: ''; position: absolute; width: 4px; height: 4px; background: #000; border-radius: 50%; top: 4px; right: 4px; }
+        
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
         /* --- ОБЩИЕ СТИЛИ --- */
         .screen { position: fixed; inset: 0; display: none; opacity: 0; transition: opacity 0.5s; overflow: hidden; }
         .screen.active { display: block; opacity: 1; }
@@ -53,10 +64,11 @@
 <body>
     <!-- ЭКРАН ЗАГРУЗКИ -->
     <div id="loader-screen">
+        <div class="cat-face"><div></div></div>
+        <div style="font-size:min(3vw,12px);margin-top:10px">ЗАГРУЗКА CAT GAME...</div>
         <div class="progress-bar-container">
             <div class="progress-bar-fill" id="progress-fill"></div>
         </div>
-        <div style="font-size:min(3vw,12px);margin-top:10px">ЗАГРУЗКА CAT GAME...</div>
     </div>
 
     <!-- ПОВОРОТ ТЕЛЕФОНА -->
@@ -181,8 +193,10 @@
     const loaderScreen = document.getElementById('loader-screen');
     const progressFill = document.getElementById('progress-fill');
     let progress = 0;
+    
+    // Имитация загрузки с шагом 10% каждые 300мс (всего ~3 секунды)
     const interval = setInterval(() => {
-        progress += Math.random() * 15;
+        progress += 10;
         if (progress >= 100) {
             progress = 100;
             clearInterval(interval);
@@ -192,7 +206,7 @@
             }, 500);
         }
         progressFill.style.width = Math.min(progress, 100) + '%';
-    }, 100);
+    }, 300);
 })();
 
 /* ================= ЭКРАНЫ, ЗВУК ================= */
@@ -572,84 +586,13 @@ function endGame(win) {
         const nextLvlId = gameState.level.id + 1;
         const nextLocIdx = LOCATIONS.findIndex(l => l.id === gameState.loc.id);
         if (nextLvlId <= 10) {
-            LOCATIONS[nextLocIdx].levels[nextLvlId-1].done = true;
+            LOCATIONS[nextLocIdx].levels[nextLvlId - 1].done = true;
         } else if (nextLocIdx < LOCATIONS.length - 1) {
-            LOCATIONS[nextLocIdx+1].levels.done = true;
+            LOCATIONS[nextLocIdx + 1].levels.done = true;
         }
         save();
-        renderLevels();
     }
 }
-
-function pauseGame() { gameState.paused = !gameState.paused; document.getElementById('ov_pause').classList.toggle('show'); }
-function resumeGame() { gameState.paused = false; document.getElementById('ov_pause').classList.remove('show'); }
-function quitToMenu() { gameState.running = false; go('scr_menu'); }
-function restartGame() { startLevel(gameState.loc, gameState.level); }
-function nextLevel() {
-    const nextLvlId = gameState.level.id + 1;
-    const nextLocIdx = LOCATIONS.findIndex(l => l.id === gameState.loc.id);
-    let nextLvlObj;
-    
-    if (nextLvlId <= 10) {
-        nextLvlObj = LOCATIONS[nextLocIdx].levels[nextLvlId-1];
-    } else if (nextLocIdx < LOCATIONS.length - 1) {
-        nextLvlObj = LOCATIONS[nextLocIdx+1].levels;
-    } else {
-        alert('Все уровни пройдены!');
-        go('scr_menu');
-        return;
-    }
-    startLevel(LOCATIONS[nextLocIdx], nextLvlObj);
-}
-
-function closeStory() { document.getElementById('ov_story').classList.remove('show'); }
-function closeBox() { document.getElementById('ov_box').classList.remove('show'); }
-
-function startCatch() { alert('Режим "Ловля мышей" в разработке!'); }
-function boost() { beep(800, 0.1); }
-
-// Обработка клавиш
-document.addEventListener('keydown', e => {
-    if (!gameState.running) return;
-    if (!gameState.keys) gameState.keys = {};
-    gameState.keys[e.key] = true;
-});
-document.addEventListener('keyup', e => {
-    if (!gameState.running) return;
-    if (gameState.keys) delete gameState.keys[e.key];
-});
-
-// Обработка касаний (простой джойстик)
-let touchStart = { x: 0, y: 0 };
-document.addEventListener('touchstart', e => {
-    if (!gameState.running) return;
-    const touch = e.touches;
-    touchStart = { x: touch.clientX, y: touch.clientY };
-}, {passive: false});
-
-document.addEventListener('touchmove', e => {
-    if (!gameState.running) return;
-    const touch = e.touches;
-    const dx = touch.clientX - touchStart.x;
-    const dy = touch.clientY - touchStart.y;
-    
-    if (Math.abs(dx) > 30 || Math.abs(dy) > 30) {
-        if (dx < -15) gameState.keys = { ...gameState.keys, ArrowLeft: true };
-        else delete gameState.keys?.ArrowLeft;
-        if (dx > 15) gameState.keys = { ...gameState.keys, ArrowRight: true };
-        else delete gameState.keys?.ArrowRight;
-        if (dy < -15) gameState.keys = { ...gameState.keys, ArrowUp: true };
-        else delete gameState.keys?.ArrowUp;
-        if (dy > 15) gameState.keys = { ...gameState.keys, ArrowDown: true };
-        else delete gameState.keys?.ArrowDown;
-    }
-}, {passive: false});
-
-document.addEventListener('touchend', () => {
-    if (!gameState.running) return;
-    gameState.keys = {};
-}, {passive: false});
-
 </script>
 </body>
 </html>
