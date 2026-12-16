@@ -2,8 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<meta name="mobile-web-app-capable" content="yes">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
 <title>CAT GAME — by flaykss27</title>
 <link rel="manifest" href="manifest.json">
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
@@ -15,17 +14,19 @@
   .screen.active{display:block;opacity:1}
   .center{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;width:94%}
   h1{font-size:min(8vw,42px);letter-spacing:2px;color:#ffd34d;
-    text-shadow:2px 0 #000,-2px 0 #000,0 2px #000,0 -2px #000,4px 4px 0 #a3400f}
-  h2{font-size:min(4.2vw,22px);color:#ffd34d;margin-bottom:16px;
+    text-shadow:2px 0 #000,-2px 0 #000,0 2px #000,0 -2px #000,4px 4px 0 #a3400f,8px 8px 0 rgba(0,0,0,.4)}
+  h2{font-size:min(4.6vw,24px);color:#ffd34d;margin-bottom:18px;
     text-shadow:2px 0 #000,-2px 0 #000,0 2px #000,0 -2px #000,3px 3px 0 #7a3a10}
+
   .btn{display:block;width:min(360px,72vw);margin:9px auto;padding:14px 8px;
-    font-family:inherit;font-size:min(3.2vw,13px);color:#fff;cursor:pointer;
+    font-family:inherit;font-size:min(3.4vw,14px);color:#fff;cursor:pointer;
     border:4px solid #1a1020;border-radius:0;text-decoration:none;
     text-shadow:2px 0 #000,-2px 0 #000,0 2px #000,0 -2px #000,3px 3px 0 rgba(0,0,0,.55);
     box-shadow:inset 0 4px 0 rgba(255,255,255,.3),inset 0 -4px 0 rgba(0,0,0,.25),0 6px 0 rgba(0,0,0,.5);
     transition:transform .12s,box-shadow .12s,filter .12s}
-  .btn:hover{transform:translateY(-3px) scale(1.03);filter:brightness(1.12)}
-  .btn:active{transform:translate(2px,4px) scale(.97)}
+  .btn:hover{transform:translateY(-3px) scale(1.03) rotate(-1deg);filter:brightness(1.12)}
+  .btn:active{transform:translate(2px,4px) scale(.97);
+    box-shadow:inset 0 4px 0 rgba(255,255,255,.3),inset 0 -4px 0 rgba(0,0,0,.25),0 1px 0 rgba(0,0,0,.5)}
   .b-red{background:#ff5a5a}.b-org{background:#ffa64d}.b-blu{background:#5db4ff}
   .b-grn{background:#7ee06a}.b-pur{background:#c77dff}.b-pnk{background:#ff8fab}
   .b-yel{background:#ffd34d;color:#5a2c00;text-shadow:1px 1px 0 rgba(255,255,255,.7)}
@@ -34,7 +35,7 @@
   .pulse{animation:pulse 1.4s infinite}
   @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
   .breathe{animation:breathe 2.2s ease-in-out infinite}
-  @keyframes breathe{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+  @keyframes breathe{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-3px) scale(1.02)}}
   .shine{position:relative;overflow:hidden}
   .shine::after{content:'';position:absolute;top:0;left:-60%;width:40%;height:100%;
     background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent);
@@ -43,16 +44,20 @@
   @keyframes drop{from{opacity:0;transform:translateY(-26px) scale(.85)}to{opacity:1;transform:none}}
   .anim{animation:drop .45s backwards}
 
-  .hbtn{position:fixed;z-index:5;padding:10px 12px;font-size:min(3vw,13px);border:3px solid #1a1020;
+  #hud{position:fixed;top:8px;left:8px;right:8px;display:none;justify-content:space-between;
+    align-items:flex-start;font-size:min(2.6vw,12px);z-index:5;text-shadow:2px 2px 0 #000;pointer-events:none}
+  #hud .right{display:flex;gap:6px;pointer-events:auto}
+  .hbtn{padding:9px 12px;font-size:min(3.2vw,14px);border:3px solid #1a1020;
     background:#2e2438;color:#ffd34d;cursor:pointer;font-family:inherit;
-    box-shadow:inset 0 3px 0 rgba(255,255,255,.2),0 4px 0 rgba(0,0,0,.5);display:none}
-  .hbtn:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.5)}
+    box-shadow:inset 0 3px 0 rgba(255,255,255,.2),inset 0 -3px 0 rgba(0,0,0,.3),0 4px 0 rgba(0,0,0,.5);
+    transition:transform .1s,filter .1s}
+  .hbtn:hover{filter:brightness(1.2)}
+  .hbtn:active{transform:translateY(3px);box-shadow:inset 0 3px 0 rgba(255,255,255,.2),0 1px 0 rgba(0,0,0,.5)}
   .hbtn.cd{filter:grayscale(1) brightness(.6)}
-  #b_pause{top:44px;right:8px}#b_boost{top:86px;right:8px}
   #cv{position:fixed;inset:0;display:none;touch-action:none}
-  #banner{position:fixed;left:50%;top:34%;transform:translate(-50%,-50%);font-size:min(5.5vw,26px);
+  #banner{position:fixed;left:50%;top:34%;transform:translate(-50%,-50%);font-size:min(6vw,28px);
     color:#ffd34d;text-shadow:2px 0 #000,-2px 0 #000,0 2px #000,0 -2px #000,3px 3px 0 #a3400f;
-    opacity:0;pointer-events:none;z-index:6;transition:opacity .35s;text-align:center;width:94%}
+    opacity:0;pointer-events:none;z-index:6;transition:opacity .35s;text-align:center}
   #banner.pop{animation:bpop 1.3s}
   @keyframes bpop{0%{transform:translate(-50%,-50%) scale(.3)}18%{transform:translate(-50%,-50%) scale(1.25)}
     30%{transform:translate(-50%,-50%) scale(1)}100%{transform:translate(-50%,-50%) scale(1)}}
@@ -69,23 +74,27 @@
   .r-mythic{background:#ff8c00}.r-legendary{background:#ffd34d}
   .buy{padding:9px 11px;font-family:inherit;font-size:min(2.5vw,10px);border:3px solid #1a1020;
     background:#ffd34d;color:#5a2c00;font-weight:bold;cursor:pointer;
-    box-shadow:inset 0 3px 0 rgba(255,255,255,.35),0 4px 0 #b98a10;transition:transform .1s,filter .1s}
+    box-shadow:inset 0 3px 0 rgba(255,255,255,.35),inset 0 -3px 0 rgba(0,0,0,.2),0 4px 0 #b98a10;
+    transition:transform .1s,filter .1s}
   .buy:hover{filter:brightness(1.1)}
   .buy:active{transform:translateY(3px);box-shadow:0 1px 0 #b98a10}
   .buy:disabled{background:#6b6b6b;color:#333;box-shadow:0 4px 0 #444}
-  .buy.on{background:#7ee06a;color:#14420a;box-shadow:0 4px 0 #27701a}
-  .buy.pur{background:#c77dff;color:#fff;box-shadow:0 4px 0 #7b2cbf}
+  .buy.on{background:#7ee06a;color:#14420a;box-shadow:inset 0 3px 0 rgba(255,255,255,.35),0 4px 0 #27701a}
+  .buy.pur{background:#c77dff;color:#fff;box-shadow:inset 0 3px 0 rgba(255,255,255,.35),0 4px 0 #7b2cbf}
   #codebox{display:flex;gap:8px;justify-content:center;margin-top:10px;flex-wrap:wrap}
-  #promoin{padding:10px;font-family:inherit;font-size:min(3vw,11px);
+  #codein,#promoin{padding:10px;font-family:inherit;font-size:min(3vw,11px);
     border:3px solid #1a1020;outline:none;width:min(170px,44vw);text-align:center;text-transform:uppercase;
     background:#2e2438;color:#fff}
   .msg{color:#7ee06a;font-size:min(2.8vw,11px);min-height:16px;margin-top:8px}
   .listbox{background:rgba(0,0,0,.4);border:3px solid rgba(255,255,255,.2);
-    padding:14px;width:min(500px,92vw);margin:0 auto;font-size:min(2.6vw,11px);line-height:2;text-align:left;
+    padding:14px;width:min(500px,92vw);margin:0 auto;font-size:min(2.7vw,11px);line-height:2;text-align:left;
     max-height:66vh;overflow-y:auto}
   .listbox b{color:#ffd34d}
   .row{display:flex;justify-content:space-between;padding:6px 4px;border-bottom:2px dashed rgba(255,255,255,.2)}
   .row span:last-child{color:#ffd34d}
+  .float{position:fixed;font-size:22px;opacity:.9;pointer-events:none;z-index:1;
+    animation:floaty linear infinite}
+  @keyframes floaty{from{transform:translateY(110vh) rotate(-14deg)}to{transform:translateY(-20vh) rotate(14deg)}}
 
   .overlay{position:fixed;inset:0;background:rgba(12,6,20,.88);display:none;z-index:10;
     align-items:center;justify-content:center;opacity:0;transition:opacity .3s}
@@ -94,16 +103,16 @@
     padding:22px 18px;text-align:center;width:min(480px,92vw);
     box-shadow:inset 0 4px 0 rgba(255,255,255,.1),0 14px 40px rgba(0,0,0,.6),0 0 0 4px #1a1020}
   .panel h2{margin-bottom:12px}
-  .panel p{font-size:min(2.9vw,12px);line-height:2;margin-bottom:14px}
+  .panel p{font-size:min(3vw,12px);line-height:2;margin-bottom:14px}
   input[type=range]{width:80%;accent-color:#ffd34d;margin:6px 0}
   .toggle{display:flex;justify-content:space-between;align-items:center;font-size:min(3vw,12px);margin:12px 0}
   #hurtflash{position:fixed;inset:0;background:red;opacity:0;pointer-events:none;z-index:9;transition:opacity .15s}
 
-  .lvlgrid{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;max-width:640px;margin:0 auto}
+  .lvlgrid{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;max-width:620px;margin:0 auto}
   .lochdr{width:min(600px,94vw);padding:9px 6px;margin:10px auto 2px;color:#1a1020;
-    font-size:min(3.2vw,13px);border:4px solid #1a1020;
+    font-size:min(3.4vw,14px);border:4px solid #1a1020;
     box-shadow:0 4px 0 rgba(0,0,0,.45),inset 0 3px 0 rgba(255,255,255,.35)}
-  .lvlbtn{width:72px;height:58px;font-family:inherit;font-size:min(3.6vw,15px);color:#fff;cursor:pointer;
+  .lvlbtn{width:88px;height:66px;font-family:inherit;font-size:min(4vw,18px);color:#fff;cursor:pointer;
     border:4px solid #1a1020;
     text-shadow:2px 0 #000,-2px 0 #000,0 2px #000,0 -2px #000,2px 2px 0 rgba(0,0,0,.5);
     box-shadow:inset 0 4px 0 rgba(255,255,255,.3),0 5px 0 rgba(0,0,0,.45);
@@ -111,24 +120,24 @@
     transition:transform .1s,filter .1s}
   .lvlbtn:hover{transform:scale(1.08);filter:brightness(1.15)}
   .lvlbtn small{font-size:min(1.8vw,7px);color:#fff}
-  .lvlbtn:active{transform:translateY(4px)}
+  .lvlbtn:active{transform:translateY(4px);box-shadow:inset 0 4px 0 rgba(255,255,255,.3),0 1px 0 rgba(0,0,0,.45)}
   .lvlbtn.locked{filter:grayscale(1) brightness(.5);cursor:default}
   .lvlbtn.locked:hover{transform:none;filter:grayscale(1) brightness(.5)}
   .lvlbtn.done::after{content:'✓';color:#7ee06a;font-size:min(3vw,12px)}
 
   .boxcard{display:flex;flex-direction:column;align-items:center;gap:6px;
     background:rgba(255,255,255,.08);border:3px solid rgba(255,255,255,.2);
-    padding:10px;margin:7px auto;width:min(220px,42vw);cursor:pointer;
+    padding:10px;margin:7px auto;width:min(230px,44vw);cursor:pointer;
     transition:transform .12s,box-shadow .12s}
-  .boxcard:hover{transform:scale(1.05);box-shadow:0 8px 20px rgba(0,0,0,.5)}
+  .boxcard:hover{transform:scale(1.05) rotate(-1deg);box-shadow:0 8px 20px rgba(0,0,0,.5)}
   .boxwrap{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
   .boxname{font-size:min(2.6vw,10px)}
   .boxprice{font-size:min(2.4vw,9px);color:#ffd34d}
   #boxcv{cursor:pointer;image-rendering:pixelated}
   .boxshake{animation:bshake .5s}
-  @keyframes bshake{0%,100%{transform:translate(0,0)}20%{transform:translate(-7px,-3px)}
-    40%{transform:translate(7px,2px)}60%{transform:translate(-5px,3px)}80%{transform:translate(4px,-2px)}}
-  .prizebig{font-size:min(3.4vw,14px);line-height:1.8;margin:10px 0}
+  @keyframes bshake{0%,100%{transform:translate(0,0)}20%{transform:translate(-6px,-3px)}
+    40%{transform:translate(6px,2px)}60%{transform:translate(-5px,3px)}80%{transform:translate(4px,-2px)}}
+  .prizebig{font-size:min(3.6vw,14px);line-height:1.8;margin:10px 0}
 
   #thanks{position:fixed;bottom:30px;right:8px;z-index:7;display:block;
     padding:8px 10px;font-family:inherit;font-size:min(2.6vw,10px);color:#fff;cursor:pointer;
@@ -149,15 +158,15 @@
 </head>
 <body>
 
-<div id="rot"><div class="ph">>]</div><div style="font-size:min(3.6vw,14px)">ПОВЕРНИ ТЕЛЕФОН<br>ГОРИЗОНТАЛЬНО!</div></div>
+<div id="rot"><div class="ph">📱</div><div style="font-size:min(3.6vw,14px)">ПОВЕРНИ ТЕЛЕФОН<br>ГОРИЗОНТАЛЬНО!</div></div>
 
 <!-- ЗАСТАВКА -->
 <div id="scr_splash" class="screen active">
   <div class="center">
-    <canvas id="splashcat" width="144" height="126" style="image-rendering:pixelated"></canvas>
+    <canvas id="splashcat" width="96" height="96" style="image-rendering:pixelated"></canvas>
     <h1 class="pulse">CAT GAME</h1>
-    <p style="font-size:min(3vw,12px);margin:14px 0 22px;color:#ffd9a0;text-shadow:2px 2px 0 #000">Приключения кота Фили</p>
-    <button class="btn b-org shine anim" style="animation-delay:.1s" onclick="startMusic();go('menu')">СТАРТ</button>
+    <p style="font-size:min(3vw,12px);margin:14px 0 22px;color:#ffd9a0;text-shadow:2px 2px 0 #000">Приключения кота Фили 🐾</p>
+    <button class="btn b-org shine anim" style="animation-delay:.1s" onclick="startMusic();go('menu')">▶ СТАРТ</button>
   </div>
 </div>
 
@@ -165,30 +174,30 @@
 <div id="scr_menu" class="screen">
   <div class="center">
     <h2>ГЛАВНОЕ МЕНЮ</h2>
-    <button class="btn b-red shine pulse anim" style="animation-delay:.05s" onclick="renderLevels();go('levels')">ПРИКЛЮЧЕНИЕ</button>
-    <button class="btn b-grn anim" style="animation-delay:.12s" onclick="startCatch()">ЛОВЛЯ МЫШЕЙ</button>
-    <button class="btn b-blu anim" style="animation-delay:.19s" onclick="renderShop();go('shop')">МАГАЗИН</button>
-    <button class="btn b-yel anim" style="animation-delay:.26s" onclick="go('settings')">НАСТРОЙКИ</button>
+    <button class="btn b-red shine pulse anim" style="animation-delay:.05s" onclick="renderLevels();go('levels')">🗺 ПРИКЛЮЧЕНИЕ</button>
+    <button class="btn b-grn anim" style="animation-delay:.12s" onclick="startCatch()">🐭 ЛОВЛЯ МЫШЕЙ</button>
+    <button class="btn b-blu anim" style="animation-delay:.19s" onclick="renderShop();go('shop')">🛒 МАГАЗИН</button>
+    <button class="btn b-yel anim" style="animation-delay:.26s" onclick="go('settings')">⚙ НАСТРОЙКИ</button>
     <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
-      <button class="btn b-pur anim" style="width:min(170px,40vw);margin:9px 0;animation-delay:.33s" onclick="go('help')">КАК ИГРАТЬ</button>
-      <button class="btn b-pnk anim" style="width:min(170px,40vw);margin:9px 0;animation-delay:.40s" onclick="renderHall();go('hall')">ЗАЛ СЛАВЫ</button>
+      <button class="btn b-pur anim" style="width:min(170px,40vw);margin:9px 0;animation-delay:.33s" onclick="go('help')">❓ ИГРА</button>
+      <button class="btn b-pnk anim" style="width:min(170px,40vw);margin:9px 0;animation-delay:.40s" onclick="renderHall();go('hall')">🏆 ЗАЛ СЛАВЫ</button>
     </div>
     <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
-      <button class="btn b-gry anim" style="width:min(170px,40vw);margin:9px 0;animation-delay:.47s" onclick="takeGift()">ПОДАРОК ДНЯ</button>
-      <button class="btn b-gold shine anim" style="width:min(170px,40vw);margin:9px 0;animation-delay:.54s" onclick="openPromo()">ПРОМОКОД</button>
+      <button class="btn b-gry anim" style="width:min(170px,40vw);margin:9px 0;animation-delay:.47s" onclick="takeGift()">🎁 ПОДАРОК</button>
+      <button class="btn b-gold shine anim" style="width:min(170px,40vw);margin:9px 0;animation-delay:.54s" onclick="openPromo()">🎟 ПРОМОКОД</button>
     </div>
-    <button class="btn l-don shine anim" style="animation-delay:.61s" onclick="openThanks()">БЛАГОДАРНОСТЬ</button>
+    <button class="btn l-don shine anim" style="animation-delay:.61s" onclick="openThanks()">💰 БЛАГОДАРНОСТЬ</button>
   </div>
 </div>
 
 <!-- ОКНО БЛАГОДАРНОСТИ -->
 <div class="overlay" id="ov_thanks">
   <div class="panel">
-    <h2>БЛАГОДАРНОСТЬ</h2>
+    <h2>💰 БЛАГОДАРНОСТЬ</h2>
     <p>Поддержи игру или загляни в чат!</p>
-    <button class="btn l-don breathe" onclick="beep(990,.12);window.open('https://tips.tips/000495577','_blank')">ДОНАТ</button>
-    <button class="btn l-tg" onclick="beep(740,.1);window.open('https://t.me/catgameflaykss27','_blank')">TELEGRAM</button>
-    <button class="btn l-max" onclick="beep(660,.1);window.open('https://max.ru/join/g6bUabcd6XXkrYfhSkJs7KZC9xBLfumw3ulVE3s1VEU','_blank')">MAX</button>
+    <button class="btn l-don breathe" onclick="beep(990,.12);window.open('https://tips.tips/000495577','_blank')">💰 ДОНАТ</button>
+    <button class="btn l-tg" onclick="beep(740,.1);window.open('https://t.me/catgameflaykss27','_blank')">✈ TELEGRAM</button>
+    <button class="btn l-max" onclick="beep(660,.1);window.open('https://max.ru/join/g6bUabcd6XXkrYfhSkJs7KZC9xBLfumw3ulVE3s1VEU','_blank')">🟣 МАКС</button>
     <button class="btn b-gry" style="margin-top:14px" onclick="document.getElementById('ov_thanks').classList.remove('show')">ЗАКРЫТЬ</button>
   </div>
 </div>
@@ -197,23 +206,23 @@
 <div id="scr_levels" class="screen">
   <div class="center">
     <h2>ПУТЬ ФИЛИ</h2>
-    <div style="max-height:62vh;overflow-y:auto">
+    <div style="max-height:66vh;overflow-y:auto">
       <div class="lvlgrid" id="lvlgrid"></div>
     </div>
     <div class="msg" id="lvlmsg"></div>
-    <button class="btn b-gry" style="margin-top:12px" onclick="go('menu')">НАЗАД</button>
+    <button class="btn b-gry" style="margin-top:14px" onclick="go('menu')">НАЗАД</button>
   </div>
 </div>
 
 <!-- МАГАЗИН -->
 <div id="scr_shop" class="screen">
   <div class="center">
-    <h2>МАГАЗИН · МОНЕТЫ: <span id="shopcoins">0</span></h2>
+    <h2>МАГАЗИН 🛒 <span style="color:#fff">· 🪙<span id="shopcoins">0</span></span></h2>
     <div style="background:rgba(14,7,24,.7);border:4px solid rgba(255,211,77,.3);
-      padding:14px 10px;max-height:62vh;overflow-y:auto;width:min(560px,94vw);margin:0 auto">
-      <h3 style="font-size:min(3.2vw,13px);color:#7ee06a;margin:8px 0">БОКСЫ — открой и получи приз!</h3>
+      padding:14px 10px;max-height:66vh;overflow-y:auto;width:min(560px,94vw);margin:0 auto">
+      <h3 style="font-size:min(3.2vw,13px);color:#7ee06a;margin:8px 0">🎁 БОКСЫ — открой и получи приз!</h3>
       <div class="boxwrap" id="boxwrap"></div>
-      <h3 style="font-size:min(3.2vw,13px);color:#5db4ff;margin:10px 0">СКИНЫ</h3>
+      <h3 style="font-size:min(3.2vw,13px);color:#5db4ff;margin:10px 0">🐱 СКИНЫ</h3>
       <div id="shoplist"></div>
     </div>
     <div class="msg" id="shopmsg"></div>
@@ -224,11 +233,11 @@
 <!-- НАСТРОЙКИ -->
 <div id="scr_settings" class="screen">
   <div class="center">
-    <h2>НАСТРОЙКИ</h2>
+    <h2>НАСТРОЙКИ ⚙</h2>
     <div class="listbox">
-      <div class="toggle"><span>Музыка</span><input type="range" id="volmusic" min="0" max="100" value="50" oninput="setMusicVol(this.value)"></div>
-      <div class="toggle"><span>Звуки</span><input type="range" id="volsfx" min="0" max="100" value="60" oninput="setSfxVol(this.value)"></div>
-      <div class="toggle"><span>Показывать счёт</span><button class="buy" id="tghud" onclick="toggleHud()">ВКЛ</button></div>
+      <div class="toggle"><span>🎵 Музыка</span><input type="range" id="volmusic" min="0" max="100" value="50" oninput="setMusicVol(this.value)"></div>
+      <div class="toggle"><span>🔊 Звуки</span><input type="range" id="volsfx" min="0" max="100" value="60" oninput="setSfxVol(this.value)"></div>
+      <div class="toggle"><span>📍 Показывать счёт</span><button class="buy" id="tghud" onclick="toggleHud()">ВКЛ</button></div>
     </div>
     <button class="btn b-gry" style="margin-top:16px" onclick="go('menu')">НАЗАД</button>
   </div>
@@ -237,54 +246,72 @@
 <!-- КАК ИГРАТЬ -->
 <div id="scr_help" class="screen">
   <div class="center">
-    <h2>КАК ИГРАТЬ</h2>
+    <h2>КАК ИГРАТЬ ❓</h2>
     <div class="listbox">
-      <b>СЮЖЕТ</b><br>
-      Злой пёс Барбос украл рыбный запас Фили.<br>
-      Пройди 5 глав: Двор, Парк, Крыши,<br>
-      Ночной город и Подвалы — верни рыбу!<br><br>
-      <b>УПРАВЛЕНИЕ НА ТЕЛЕФОНЕ</b><br>
-      Тап по полю — появится джойстик.<br>
-      Тяни — Филя бежит. Сильнее тяга — быстрее.<br><br>
-      <b>УПРАВЛЕНИЕ НА ПК</b><br>
-      WASD или стрелки — бег.<br>
-      ПРОБЕЛ — рывок (отпугнуть пса!).<br>
-      P — пауза.<br><br>
-      <b>ЦЕЛЬ УРОВНЯ</b><br>
-      Поймай мышей за отведённое время.<br>
-      Каждая 5-я ступень — БОСС.<br>
-      Стены прячут мышей — обходи их!<br><br>
-      <b>БОНУСЫ</b><br>
-      Серая мышь: +1 монета, очки за комбо.<br>
-      Золотая мышь: +3 монеты, +50 очков.<br>
-      Рыбка: +2 монеты, +40 очков.<br>
-      Часы: +5 секунд. Сердце: +1 жизнь.<br><br>
-      <b>ПЁС</b><br>
-      Коснётся — минус жизнь. С рывком<br>
-      можно отпугнуть пса за край карты.<br><br>
-      <b>БОКСЫ</b><br>
-      3 бокса: Меховой (40), Золотой (120),<br>
-      Легендарный (320). Шанс редкого скина<br>
-      растёт с ценой. Повтор — монетами.<br><br>
-      <b>Подарок — 30 монет в день.</b>
+      <b>🎮 ИГРОВАЯ ЗОНА</b><br>
+      Весь экран — поле. Вверху счёт:<br>
+      ❤️ жизни, 🪙 монеты, ⭐ очки,<br>
+      ⏱ время и 🐭 прогресс.<br><br>
+      <b>🕹 УПРАВЛЕНИЕ</b><br>
+      Нажми в любом месте поля —<br>
+      появится джойстик с мордочкой кота.<br>
+      Тяни палец — Филя бежит туда же.<br>
+      Сильнее наклон — быстрее бег.<br>
+      Тап в новом месте — джойстик переехал.<br>
+      На клавиатуре — стрелки ← ↑ ↓ →<br><br>
+      <b>🐭 МЫШИ И КОМБО</b><br>
+      Съел мышь: +10 × комбо, +1 🪙.<br>
+      Лови подряд — комбо ×2 ×3 ×4!<br>
+      ✨ ЗОЛОТАЯ МЫШЬ: +5 🪙 и +50 очков!<br>
+      🐟 РЫБКА: +5 🪙 и +50 очков.<br><br>
+      <b>❤️ СЕРДЕЧКО И ⏱ ЧАСЫ</b><br>
+      Сердечко возвращает жизнь (если<br>
+      жизней меньше трёх — даёт монеты).<br>
+      Часы добавляют +6 секунд<br>
+      и дают очки!<br><br>
+      <b>🐕 ПЁС</b><br>
+      Коснётся — минус ❤️. С ⚡ наскоком<br>
+      можно отпугнуть пса за край!<br><br>
+      <b>🎁 БОКСЫ</b><br>
+      В магазине 3 бокса: Меховой (50 🪙),<br>
+      Золотой (150 🪙) и Легендарный (400 🪙).<br>
+      На крышке — морда Фили. Тапни —<br>
+      бокс тряхнётся и откроется: внутри<br>
+      скин редкости или монеты! Шанс<br>
+      легендарки растёт с ценой бокса.<br>
+      Повторный скин вернётся монетами.<br><br>
+      <b>🗺 ЛОКАЦИИ</b><br>
+      5 локаций по 10 уровней + ∞ режим.<br>
+      Каждая 10-я ступень — БОСС.<br>
+      Прошёл уровень — открылся следующий.<br><br>
+      <b>🎟 ПРОМОКОДЫ</b><br>
+      Кнопка в меню. Коды дают скины и 🪙.<br>
+      Каждый код работает один раз!<br><br>
+      <b>🎁 Подарок — 50 🪙 в день.</b>
     </div>
-    <button class="btn b-gry" style="margin-top:12px" onclick="go('menu')">НАЗАД</button>
+    <button class="btn b-gry" style="margin-top:14px" onclick="go('menu')">НАЗАД</button>
   </div>
 </div>
 
 <!-- ЗАЛ СЛАВЫ -->
 <div id="scr_hall" class="screen">
   <div class="center">
-    <h2>ЗАЛ СЛАВЫ</h2>
+    <h2>ЗАЛ СЛАВЫ 🏆</h2>
     <div class="listbox" id="halllist"></div>
-    <button class="btn b-gry" style="margin-top:12px" onclick="go('menu')">НАЗАД</button>
+    <button class="btn b-gry" style="margin-top:14px" onclick="go('menu')">НАЗАД</button>
   </div>
 </div>
 
 <!-- ИГРА -->
 <canvas id="cv"></canvas>
-<button class="hbtn" id="b_pause" onclick="pauseGame()">II</button>
-<button class="hbtn" id="b_boost" onclick="boost()">РЫВОК</button>
+<div id="hud">
+  <div id="hudl">❤️❤️❤️ 🪙0 ⭐0</div>
+  <div id="hudr"></div>
+  <div class="right">
+    <button class="hbtn" id="b_boost" onclick="boost()">⚡</button>
+    <button class="hbtn" onclick="pauseGame()">⏸</button>
+  </div>
+</div>
 <div id="banner"></div>
 <div id="hurtflash"></div>
 
@@ -294,18 +321,18 @@
     <h2 id="st_title"></h2>
     <p id="st_text"></p>
     <p style="color:#ffd34d" id="st_goal"></p>
-    <button class="btn b-grn" onclick="closeStory()">ВПЕРЁД</button>
+    <button class="btn b-grn" onclick="closeStory()">ПОЕХАЛИ! 🐾</button>
   </div>
 </div>
 
 <!-- ПРОМОКОД -->
 <div class="overlay" id="ov_promo">
   <div class="panel">
-    <h2>ПРОМОКОД</h2>
+    <h2>🎟 ПРОМОКОД</h2>
     <p>Введи код — получи скин или монеты!</p>
     <div id="codebox" style="margin:14px 0">
       <input id="promoin" placeholder="КОД" maxlength="12">
-      <button class="buy pur" onclick="applyPromo()">АКТИВИРОВАТЬ</button>
+      <button class="buy pur" onclick="applyPromo()">АКТИВИРОВАТЬ ✨</button>
     </div>
     <div class="msg" id="promomsg"></div>
     <button class="btn b-gry" onclick="document.getElementById('ov_promo').classList.remove('show')">ЗАКРЫТЬ</button>
@@ -315,11 +342,11 @@
 <!-- БОКС -->
 <div class="overlay" id="ov_box">
   <div class="panel">
-    <h2 id="boxtitle">БОКС</h2>
-    <canvas id="boxcv" width="200" height="200" style="image-rendering:pixelated"></canvas>
+    <h2 id="boxtitle">МИЛЫЙ БОКС 🎁</h2>
+    <canvas id="boxcv" width="140" height="140" style="image-rendering:pixelated"></canvas>
     <div id="boxprize" class="prizebig"></div>
     <div class="msg" id="boxhint">Тапни по боксу, чтобы открыть!</div>
-    <button class="btn b-grn" id="boxclaim" style="display:none" onclick="closeBox()">ЗАБРАТЬ</button>
+    <button class="btn b-grn" id="boxclaim" style="display:none" onclick="closeBox()">ЗАБРАТЬ 🐾</button>
     <button class="btn b-gry" id="boxcancel" onclick="closeBox()">НАЗАД</button>
   </div>
 </div>
@@ -327,9 +354,9 @@
 <!-- УРОВЕНЬ ПРОЙДЕН -->
 <div class="overlay" id="ov_win">
   <div class="panel">
-    <h2 style="color:#7ee06a">УРОВЕНЬ ПРОЙДЕН!</h2>
+    <h2 style="color:#7ee06a">УРОВЕНЬ ПРОЙДЕН! 🎉</h2>
     <p id="winstats"></p>
-    <button class="btn b-grn" onclick="nextLevel()">ДАЛЬШЕ</button>
+    <button class="btn b-grn" onclick="nextLevel()">СЛЕДУЮЩИЙ ▶</button>
     <button class="btn b-gry" onclick="quitToMenu()">В МЕНЮ</button>
   </div>
 </div>
@@ -337,7 +364,7 @@
 <!-- ПАУЗА -->
 <div class="overlay" id="ov_pause">
   <div class="panel">
-    <h2>ПАУЗА</h2>
+    <h2>ПАУЗА ⏸</h2>
     <button class="btn b-grn" onclick="resumeGame()">ПРОДОЛЖИТЬ</button>
     <button class="btn b-gry" onclick="quitToMenu()">В МЕНЮ</button>
   </div>
@@ -348,24 +375,15 @@
   <div class="panel">
     <h2 style="color:#ff5a5a">ФИЛЯ УСТАЛ...</h2>
     <p id="overstats"></p>
-    <button class="btn b-org" onclick="restartGame()">ЕЩЁ РАЗ</button>
+    <button class="btn b-org" onclick="restartGame()">ЕЩЁ РАЗ 🔁</button>
     <button class="btn b-gry" onclick="quitToMenu()">В МЕНЮ</button>
   </div>
 </div>
 
-<!-- СООБЩЕНИЕ -->
-<div class="overlay" id="ov_msg">
-  <div class="panel">
-    <h2 id="msgt">ИНФО</h2>
-    <p id="msgp"></p>
-    <button class="btn b-gry" onclick="document.getElementById('ov_msg').classList.remove('show')">ОК</button>
-  </div>
-</div>
-
-<!-- ОКНО ОШИБКИ -->
+<!-- ОКНО ОШИБКИ (вместо вылета) -->
 <div class="overlay" id="ov_err">
   <div class="panel">
-    <h2 style="color:#ff8c00">ОЙ, ОШИБКА</h2>
+    <h2 style="color:#ff8c00">ОЙ, ОШИБКА 🙀</h2>
     <p id="errmsg" style="font-size:min(2.5vw,10px);word-break:break-all"></p>
     <button class="btn b-grn" onclick="recoverFromError()">ПРОДОЛЖИТЬ</button>
     <button class="btn b-gry" onclick="quitToMenu();document.getElementById('ov_err').classList.remove('show')">В МЕНЮ</button>
@@ -374,157 +392,61 @@
 
 <script>
 /* ================= СТРАХОВКА ОТ ВЫЛЕТА ================= */
-window.onerror=function(msg,src,line){try{showErr(msg+' (строка '+line+')');}catch(e){}return true;};
-window.addEventListener('unhandledrejection',function(e){try{showErr(String(e.reason).slice(0,120));}catch(err){}});
+window.onerror=function(msg,src,line,col){
+  try{showErr(msg+' (строка '+line+')');}catch(e){}
+  return true;
+};
+window.addEventListener('unhandledrejection',function(e){
+  try{showErr(String(e.reason).slice(0,120));}catch(err){}
+});
 function showErr(t){
-  var ov=document.getElementById('ov_err');if(!ov)return;
-  document.getElementById('errmsg').textContent=String(t||'?').slice(0,200);
+  var ov=document.getElementById('ov_err');
+  if(!ov)return;
+  document.getElementById('errmsg').textContent=String(t||'неизвестная ошибка').slice(0,200);
   ov.classList.add('show');
 }
 function recoverFromError(){
   document.getElementById('ov_err').classList.remove('show');
   if(!playing&&document.getElementById('cv').style.display!=='block')go('menu');
 }
-function msgBox(t,p){
-  document.getElementById('msgt').textContent=t;
-  document.getElementById('msgp').textContent=p;
-  document.getElementById('ov_msg').classList.add('show');
-}
-
-/* ================= ПИКСЕЛЬНЫЕ СПРАЙТЫ ================= */
-var CAT=[
-"....ddd..........ddd....",
-"...dddd..........dddd...",
-"..dddddd........dddddd..",
-"..ddppdd........ddppdd..",
-".ddddddd........ddddddd.",
-"ddbbbbbbbbbbbbbbbbbbbbdd",
-"dbbbbbbbbbbbbbbbbbbbbbbd",
-"dbbwwwwwbbbbbbbbwwwwwbbd",
-"dbbwweewbbbbbbbbweewwbbd",
-"dbbbbbbbbbbbbbbbbbbbbbbd",
-"dbbbbbbbbbnnbbbbbbbbbbbd",
-"dbbbbbbbbblmmmlbbbbbbbbd",
-"dbbbbbbbbbbbbbbbbbbbbbbd",
-".dbbbbbbbbbbbbbbbbbbbbd.",
-"..dbbbbbbbbbbbbbbbbbbd..",
-"...dbbbbbbbbbbbbbbbd...",
-"....dbbbbbbbbbbbbbd....",
-".....dbbbbbbbbbbbd.....",
-"......dbbbbbbbbbd......",
-"........dbbbbbd........",
-".........dddd.........."];
-var MOUSE=[
-"...dddd.....",
-"..dgggd.dd..",
-".dgggggdggd.",
-"dgwggggggggd",
-"dggggggggggd",
-"dggggggggnnd",
-"dggggggggggd",
-".dggggggggd.",
-".ddggggggdd.",
-"....ggg....."];
-var DOG=[
-"..dd........dd..",
-"..ddd......ddd..",
-"..dddd....dddd..",
-".dbbbbddddbbbbd.",
-".dbwwbbbbbbwwbd.",
-".dbwebbbbbbwebd.",
-".dbbbbbbbbbbbbd.",
-"..dbbbnnbbbbbd..",
-"..dbbbbbbmmmbd..",
-"...dbbbbbbbbd...",
-"....dbbbbbbd....",
-"....dddddddd...."];
-var FISH=[
-"...dbb....",
-".dbwwbbd.d",
-"dbwewwbbdd",
-".dbwwbbd.d",
-"...dbb....",
-"....dd...."];
-var HEART=[
-".dd..dd.",
-"drrddrrd",
-"drrrrrrd",
-"drrrrrrd",
-".drrrrd.",
-"..drrd..",
-"...dd..."];
-var CLOCK=[
-"..dddd..",
-".dwwwwd.",
-"dwwnnwwd",
-"dwwnnwwd",
-"dwwwwwwd",
-"dwwwwwwd",
-".dwwwwd.",
-"..dddd.."];
-var COIN=[
-"..dddd..",
-".dyyyyd.",
-"dyywyyyd",
-"dywyyyyd",
-"dyyyyyyd",
-"dyyyyyyd",
-".dyyyyd.",
-"..dddd.."];
-var PAWP=[
-"..d..d..",
-".dddddd.",
-".dddddd.",
-"..dddd..",
-"...dd...",
-"..d..d.."];
-function drawMap(g,map,pal,x,y,s,flip){
-  var h=map.length,w=map[0].length;
-  g.save();g.translate(x,y);
-  if(flip)g.scale(-1,1);
-  for(var r=0;r<h;r++)for(var i=0;i<w;i++){
-    var ch=map[r].charAt(i);if(ch==='.')continue;
-    g.fillStyle=pal[ch]||'#000';
-    g.fillRect(i*s,r*s,s,s);
-  }
-  g.restore();
-}
-var PINK='#ffb3c1',NOSE='#e0708a',WHITE='#ffffff',PUPIL='#1d2026';
-var COATS=[
- {b:'#f0954f',d:'#b0601f',l:'#ffd9a0',h:'#ffb84d'},
- {b:'#a8b0ba',d:'#6b727c',l:'#dde2e8',h:'#c5ccd4'},
- {b:'#4a4a52',d:'#232328',l:'#6e6e78',h:'#5c5c66'},
- {b:'#f7f2e9',d:'#c9bfae',l:'#ffffff',h:'#fffdf5'},
- {b:'#e6d2b0',d:'#8f7350',l:'#f7ecd8',h:'#f0e0c2'},
- {b:'#c98a4b',d:'#6e4a22',l:'#e8c896',h:'#e0a860'},
- {b:'#ffd34d',d:'#b98a10',l:'#fff3c4',h:'#ffe98a'},
- {b:'#8fd4ff',d:'#2a6fd6',l:'#e8f7ff',h:'#bfe4ff'}];
-function coatPal(k){
-  k=Math.floor(k)||0;
-  k=((k%COATS.length)+COATS.length)%COATS.length;
-  var c=COATS[k];
-  return {d:c.d,b:c.b,l:c.l,h:c.h,p:PINK,n:NOSE,w:WHITE,e:PUPIL,m:c.d};
-}
-function drawCatPx(g,x,y,k,s,flip){drawMap(g,CAT,coatPal(k),x,y,s,flip);}
-window.__COATS=COATS;
 
 /* ================= ФОН: ковёр котов ================= */
 (function(){
-  var TS=240,SPEED=24;
-  var tile=document.createElement('canvas');tile.width=TS;tile.height=TS;
+  var HS=200,SPEED=30;
+  var M=["...dd......dd...","..ddpd....dpdd..",".dbppbd..dbppbd.",".dbbbbd..dbbbbd.",
+    ".ddbbbbddbbbbdd.","dbbbhhbbbbhhbbbd","dbbwwwwbbwwwwbbd","dbbweebbbbeewbbd",
+    "dblbbbbbbbbbblbd","dbbbbbbnnbbbbbbd","dblbbbbnnbbbblbd",".dbblbbbbbblbbd.",
+    "..dbbbbbbbbbbd..","...dbbbddbbbd...","....dddddddd...."];
+  var COATS=[
+    {b:'#f0954f',d:'#b0601f',l:'#ffd9a0',h:'#ffb84d'},{b:'#a8b0ba',d:'#6b727c',l:'#dde2e8',h:'#c5ccd4'},
+    {b:'#4a4a52',d:'#232328',l:'#6e6e78',h:'#5c5c66'},{b:'#f7f2e9',d:'#c9bfae',l:'#ffffff',h:'#fffdf5'},
+    {b:'#e6d2b0',d:'#8f7350',l:'#f7ecd8',h:'#f0e0c2'},{b:'#f0954f',d:'#2e2e33',l:'#ffffff',h:'#3b3b42'},
+    {b:'#ffd34d',d:'#b98a10',l:'#fff3c4',h:'#ffe98a'},
+    {b:'#8fd4ff',d:'#2a6fd6',l:'#e8f7ff',h:'#bfe4ff'}];
+  var PINK='#ffb3c1',NOSE='#e0708a',WHITE='#ffffff',PUPIL='#1d2026';
+  function drawHead(g,x,y,k){
+    /* ИСПРАВЛЕНО: индекс шубы всегда в границах массива (было роняло игру) */
+    k=Math.floor(k)||0;
+    k=((k%COATS.length)+COATS.length)%COATS.length;
+    var c=COATS[k];
+    var P=HS/16;g.save();g.translate(x,y);g.scale(1,0.85);
+    for(var r=0;r<M.length;r++)for(var i=0;i<16;i++){var ch=M[r][i];if(ch==='.')continue;
+      g.fillStyle=ch==='b'?c.b:ch==='d'?c.d:ch==='l'?c.l:ch==='h'?c.h:ch==='p'?PINK:ch==='n'?NOSE:ch==='w'?WHITE:PUPIL;
+      g.fillRect(i*P,r*P,P,P);}g.restore();}
+  var tile=document.createElement('canvas');tile.width=HS;tile.height=HS;
   var t=tile.getContext('2d');t.imageSmoothingEnabled=false;
   function coatAt(i,j){return ((i*7+j*5)%COATS.length+COATS.length)%COATS.length;}
-  function put(x,y,k){drawCatPx(t,x,y,k,TS/24/1.18);}
-  put(TS*0.5-TS*0.42,TS*0.05,coatAt(0,0));
-  put(TS*0.02,TS*0.55,coatAt(-1,1));
-  put(TS*0.55,TS*0.5,coatAt(0,1));
+  drawHead(t,0,0,coatAt(0,0));drawHead(t,-HS/2,HS/2,coatAt(-1,1));
+  drawHead(t,HS/2,HS/2,coatAt(0,1));drawHead(t,HS/2,HS/2-HS,coatAt(0,1));
   var st=document.createElement('style');
-  st.textContent='@keyframes catbg{from{background-position:0 0}to{background-position:-'+TS+'px '+TS+'px}}';
+  st.textContent='@keyframes catbg{from{background-position:0 0}to{background-position:-'+HS+'px '+HS+'px}}';
   document.head.appendChild(st);
   document.body.style.backgroundImage='url('+tile.toDataURL()+')';
   document.body.style.backgroundRepeat='repeat';
-  document.body.style.backgroundSize=TS+'px '+TS+'px';
-  document.body.style.animation='catbg '+(TS/SPEED).toFixed(2)+'s linear infinite';
+  document.body.style.backgroundSize=HS+'px '+HS+'px';
+  document.body.style.animation='catbg '+(HS/SPEED).toFixed(2)+'s linear infinite';
+  window.drawHeadPx=function(g,x,y,k,s){var o=HS;HS=Math.max(4,s||o);drawHead(g,x,y,k);HS=o;};
+  window.__COATS=COATS;
 })();
 
 /* ================= ЭКРАНЫ, ЗВУК, МУЗЫКА ================= */
@@ -561,22 +483,25 @@ function rarJingle(){[660,880,1100,1320,1560].forEach(function(f,i){setTimeout(f
 var RAR={common:'обычный',rare:'редкий',epic:'эпический',mythic:'мифический',legendary:'легендарный'};
 var SKINS=[
   {id:'ryzhik',name:'Рыжик',price:0,c:0,rarity:'common'},
-  {id:'dymok',name:'Дымок',price:25,c:1,rarity:'rare'},
-  {id:'snejok',name:'Снежок',price:60,c:3,rarity:'rare'},
-  {id:'sonya',name:'Соня',price:90,c:4,rarity:'epic'},
-  {id:'ugolek',name:'Уголёк',price:180,c:2,rarity:'epic'},
+  {id:'dymok',name:'Дымок',price:30,c:1,rarity:'rare'},
+  {id:'snejok',name:'Снежок',price:70,c:3,rarity:'rare'},
+  {id:'sonya',name:'Соня',price:100,c:4,rarity:'epic'},
+  {id:'ugolek',name:'Уголёк',price:200,c:2,rarity:'epic'},
   {id:'patron',name:'Патрон',price:0,code:'FILYA',c:5,rarity:'mythic'},
   {id:'zvezdny',name:'Звёздный Филя',price:0,c:6,rarity:'mythic',box:true},
-  {id:'barsik',name:'Барсик',price:300,c:5,rarity:'legendary'},
+  {id:'barsik',name:'Барсик',price:350,c:5,rarity:'legendary'},
   {id:'angel',name:'Ангел',price:0,code:'SPASIBO',c:7,rarity:'legendary'}
 ];
 var BOXES=[
-  {id:'meh',name:'МЕХОВОЙ БОКС',price:40,base:'#a8794a',lid:'#c9a06a',
-   drop:{common:55,rare:30,epic:12,mythic:3,legendary:0},coin:[8,25]},
-  {id:'zol',name:'ЗОЛОТОЙ БОКС',price:120,base:'#b98a10',lid:'#ffd34d',
-   drop:{common:0,rare:40,epic:35,mythic:20,legendary:5},coin:[30,70]},
-  {id:'leg',name:'ЛЕГЕНДАРНЫЙ БОКС',price:320,base:'#7b2cbf',lid:'#c77dff',
-   drop:{common:0,rare:0,epic:30,mythic:45,legendary:25},coin:[80,160]}
+  {id:'meh',name:'МЕХОВОЙ БОКС',price:50,base:'#a8794a',lid:'#c9a06a',
+   drop:{common:55,rare:30,epic:12,mythic:3,legendary:0},
+   coin:[10,30]},
+  {id:'zol',name:'ЗОЛОТОЙ БОКС',price:150,base:'#b98a10',lid:'#ffd34d',
+   drop:{common:0,rare:40,epic:35,mythic:20,legendary:5},
+   coin:[40,90]},
+  {id:'leg',name:'ЛЕГЕНДАРНЫЙ БОКС',price:400,base:'#7b2cbf',lid:'#c77dff',
+   drop:{common:0,rare:0,epic:30,mythic:45,legendary:25},
+   coin:[100,200]}
 ];
 var PROMOS={
   FILYA:{type:'skin',id:'patron'},
@@ -585,75 +510,45 @@ var PROMOS={
   MYAU100:{type:'coins',n:100},
   KITTY:{type:'coins',n:30}
 };
-/* ==== ЛОКАЦИИ: 5 глав по 15 уровней ==== */
+/* ==== ЛОКАЦИИ: 5 по 10 уровней ==== */
 var LOCS=[
- {name:'ДВОР',clr:'#7ee06a',bg:['#2d5f2d','#1a3a1a'],wall:'#6e4a22',wall2:'#8f6a3a',
-  intro:'ГЛАВА 1. ДВОР. Злой пёс Барбос украл рыбный запас Фили! Погоня начинается здесь — по двору, за мышами и за следом Барбоса.',
+ {name:'ДВОР',clr:'#7ee06a',bg:['#2d5f2d','#1a3a1a'],
   st:['Филя выскочил во двор за первой мышью. Соседский пёс уже точит зубы...',
       'Мышь юркнула под крыльцо! Во дворе их целая стая.',
-      'Следы лап ведут к забору. Филя сжимает кулаки — вернее, лапы.',
-      'Двор зачищен почти весь. След Барбоса горячий!',
-      'Остался последний угол двора. За ним — путь в парк!'],
-  boss:['Барбос-младший преграждает дорогу! Отбей натиск!',
-        'Вожак двора вышел на охоту. Не подведи, Филя!',
-        'Финальная стычка двора! Всё или ничего!']},
- {name:'ПАРК',clr:'#5db4ff',bg:['#2d4f6f','#1a2e42'],wall:'#4a5f3a',wall2:'#6e8a4a',
-  intro:'ГЛАВА 2. ПАРК. След ведёт в городской парк. Здесь рыбки прыгают в фонтане, а мыши прячутся за кустами и скамейками.',
-  st:['Парк встречает Филю фонтаном и целой стаей мышей.',
-      'Рыбки сверкают в фонтане — но и псов здесь больше.',
-      'Барбос рыл здесь ямы. Осмотрись внимательно!',
-      'Скамейки, кусты, лабиринты дорожек — идеальная засада.',
-      'Край парка! За деревьями видны крыши. След продолжается!'],
-  boss:['Пёс-спортсмен гоняет по парку! Уклоняйся!',
-        'Стая Барбоса окружает фонтан! Держись у воды!',
-        'Финал парка! Вожак отправил лучших псов!']},
- {name:'КРЫШИ',clr:'#c77dff',bg:['#4a3a5f','#241a30'],wall:'#5f5f7a',wall2:'#8a8aa0',
-  intro:'ГЛАВА 3. КРЫШИ. Барбос залез на крыши! Филя не боится высоты — он боится упустить мышь. Прыгай по трубам и слуховым окнам.',
-  st:['На крышах ветрено: мыши носятся между трубами.',
-      'Высший пилотаж: ловля на самом краю крыши!',
-      'Стая Барбоса дремлет на чердаке. Тихо... очень тихо.',
-      'Фонари подмигивают снизу. Мыши снуют по вентиляции.',
-      'Последние крыши! Внизу уже виден ночной город.'],
-  boss:['Крысиный король преграждает путь по крышам!',
-        'Барбос сбивает трубы! Не попадись под завал!',
-        'Финал крыш! Прыжок к следующей главе!']},
- {name:'НОЧНОЙ ГОРОД',clr:'#ff8fab',bg:['#1a1a2e','#0d0d18'],wall:'#3a3a55',wall2:'#5c5c80',
-  intro:'ГЛАВА 4. НОЧНОЙ ГОРОД. Фонари, неон и тени. Мыши собираются в огромную стаю, а псы Барбоса вышли на ночную охоту за Филей.',
-  st:['Ночь. Фонари. Стая мышей окружила площадь.',
-      'Городской шум прячет шорох мышиных лапок.',
-      'Барбос заметил Филю! Он мстит за погоню!',
-      'Осторожно: на ночных улицах псы бегают стаями.',
-      'Слева от площади — вход в подвалы. Почти у цели!'],
-  boss:['Ночной вожак вышел из тени!',
-        'Стая Барбоса окружила площадь. Пробивайся!',
-        'Финал ночи! Последний рывок перед подвалами!']},
- {name:'ПОДВАЛЫ',clr:'#ffa64d',bg:['#3f2d1a','#241a0d'],wall:'#5f4a2a',wall2:'#8a6a3a',
-  intro:'ГЛАВА 5. ПОДВАЛЫ. Вот он — логово Барбоса и украденная рыба! Тесно, темно, но Филе не привыкать. Верни добычу, Филя!',
-  st:['В подвалах пахнет сыром... и псом. Осторожнее!',
-      'Ящики и бочки прячут мышей — и псов.',
-      'Слышишь? Это Барбос грызёт рыбный ящик!',
-      'Филя всё ближе к логову. Лапы не дрожат!',
-      'Последние углы подвала. Рыба уже видна!'],
-  boss:['БАРОБОС-ГЛАВНЫЙ! Верни рыбу, Филя!',
-        'Гварлдия Барбоса встала стеной!',
-        'ФИНАЛ! Победи Барбоса и верни рыбу!']}
+      'Двор зачищен почти весь. Остались самые шустрые мыши!']},
+ {name:'ПАРК',clr:'#5db4ff',bg:['#2d4f6f','#1a2e42'],
+  st:['Мышь ускользнула в парк! Здесь их целая стая, но и псов больше.',
+      'Парк полон сюрпризов: рыбки и золотые мыши прячутся в кустах.',
+      'Погода отличная для охоты — но псы уже чуют Филю!']},
+ {name:'КРЫШИ',clr:'#c77dff',bg:['#4a3a5f','#241a30'],
+  st:['След ведёт на крыши. Филя не боится высоты — он боится пропустить мышь!',
+      'На крышах ветрено: мыши носятся, как угорелые.',
+      'Высший пилотаж: ловля на самом краю крыши!']},
+ {name:'НОЧНОЙ ГОРОД',clr:'#ff8fab',bg:['#1a1a2e','#0d0d18'],
+  st:['Ночь. Фонари. Мыши собираются в стаю, а псы вышли на охоту за Филей!',
+      'Городской шум прячет шорох мышиных лапок. Слушай внимательно!',
+      'Ночь в разгаре. Осталась последняя стая в городе!']},
+ {name:'ПОДВАЛЫ',clr:'#ffa64d',bg:['#3f2d1a','#241a0d'],
+  st:['Стая ушла в подвалы. Тесно, темно, но Филе не привыкать!',
+      'В подвалах пахнет сыром... и псом. Осторожнее!',
+      'Последние углы подвала. Мыши совсем обнаглели!']}
 ];
 var LEVELS=[];
 LOCS.forEach(function(L,li){
-  for(var i=1;i<=15;i++){
+  for(var i=1;i<=10;i++){
     LEVELS.push({
-      name:(li+1)+'-'+i,fullname:'ГЛАВА '+(li+1)+': '+L.name+' · ур.'+i,
-      loc:li,idx:i,time:50+i*2,target:6+Math.round(i*1.6),
-      spd:Math.min(2.0,0.8+i*0.045+li*0.07),
-      boss:i%5===0,clr:L.clr,bg:L.bg,wall:L.wall,wall2:L.wall2,
-      story:i%5===0?L.boss[(Math.floor(i/5)-1)%L.boss.length]
-                   :(i===1?L.intro:L.st[(i-2)%L.st.length])
+      name:(li+1)+'-'+i,fullname:(li+1)+'. '+L.name+' · ур.'+i,
+      loc:li,idx:i,time:55+i*3,target:8+i*2,
+      spd:Math.min(1.85,0.85+i*0.06+li*0.09),
+      boss:i===10,clr:L.clr,bg:L.bg,
+      story:i===10?'Босс локации «'+L.name+'» преграждает путь! Соберись, Филя!'
+                  :L.st[(i-1)%L.st.length]
     });
   }
 });
-LEVELS.push({name:'∞',fullname:'∞ БЕСКОНЕЧНАЯ ОХОТА',loc:LOCS.length,time:99999,target:99999,
-  spd:1.4,endless:true,clr:'#ff5a5a',bg:['#2d2d3f','#141420'],wall:'#5f5f7a',wall2:'#8a8aa0',
-  story:'Рыба возвращена, но охота — в крови Фили! Бесконечная арена: сколько продержишься?'});
+LEVELS.push({name:'∞',fullname:'∞ БЕСКОНЕЧНЫЙ',loc:LOCS.length,time:9999,target:9999,
+  spd:1.4,endless:true,clr:'#ff5a5a',bg:['#2d2d3f','#141420'],
+  story:'Все локации пройдены! Теперь — бесконечная охота. Сколько продержишься?'});
 
 var G=load();
 function load(){
@@ -682,14 +577,14 @@ function renderLevels(){
     if(Lv.loc!==curLoc){
       curLoc=Lv.loc;
       var h=document.createElement('div');h.className='lochdr';
-      if(Lv.endless){h.style.background='#ff5a5a';h.innerHTML='∞ БЕСКОНЕЧНАЯ АРЕНА';}
-      else{h.style.background=LOCS[curLoc].clr;h.innerHTML='ГЛАВА '+(curLoc+1)+': '+LOCS[curLoc].name+' — 15 уровней';}
+      if(Lv.endless){h.style.background='#ff5a5a';h.innerHTML='∞ БЕСКОНЕЧНАЯ ОХОТА';}
+      else{h.style.background=LOCS[curLoc].clr;h.innerHTML='📍 '+LOCS[curLoc].name+' — 10 уровней';}
       g.appendChild(h);
     }
     var b=document.createElement('div');b.className='lvlbtn';
     b.style.background=Lv.clr;
-    if(Lv.endless)b.innerHTML='∞<small>арена</small>';
-    else b.innerHTML=Lv.idx+'<small>'+(Lv.boss?'БОСС':'')+'</small>';
+    if(Lv.endless)b.innerHTML='∞<small>охота</small>';
+    else b.innerHTML=Lv.idx+'<small>'+(Lv.boss?'⭐ БОСС':LOCS[Lv.loc].name)+'</small>';
     if(!Lv.endless&&i<G.prog)b.classList.add('done');
     if(i>G.prog&&!Lv.endless)b.classList.add('locked');
     else b.onclick=function(){showStory(i);};
@@ -719,111 +614,91 @@ function renderShop(){
     return (o[a.rarity]||0)-(o[b.rarity]||0)||a.price-b.price;});
   sorted.forEach(function(s){
     var row=document.createElement('div');row.className='shoprow';
-    var pv=document.createElement('canvas');pv.width=96;pv.height=84;
+    var pv=document.createElement('canvas');pv.width=64;pv.height=56;
     var ctx2=pv.getContext('2d');ctx2.imageSmoothingEnabled=false;
-    drawCatPx(ctx2,0,0,s.c,4);
+    drawHeadPx(ctx2,0,0,s.c,64);
     var info=document.createElement('div');info.className='info';
     info.innerHTML='<b>'+s.name+'</b>'+rarBadge(s.rarity)+
-      '<small>'+(s.price===0?'бесплатно':s.price+' монет')+(s.code?' · код '+s.code:'')+
+      '<small>'+(s.price===0?'бесплатно':s.price+' 🪙')+(s.code?' · код '+s.code:'')+
       (s.box?' · из боксов':'')+'</small>';
     var b=document.createElement('button');b.className='buy';
     var owned=G.owned.indexOf(s.id)>=0;
-    if(G.skin===s.id){b.textContent='НАДЕТ';b.classList.add('on');b.disabled=true;}
+    if(G.skin===s.id){b.textContent='✓';b.classList.add('on');b.disabled=true;}
     else if(owned){b.textContent='НАДЕТЬ';b.onclick=function(){G.skin=s.id;save();renderShop();beep(660,.1);};}
     else if(s.price===0&&!s.code&&!s.box){b.textContent='ВЗЯТЬ';b.onclick=function(){G.owned.push(s.id);G.skin=s.id;save();renderShop();beep(880,.12);};}
-    else if(s.price===0){b.textContent='НУЖЕН КОД';b.disabled=true;}
+    else if(s.price===0){b.textContent='🔒 КОД';b.disabled=true;}
     else{b.textContent='КУПИТЬ';b.disabled=G.coins<s.price;
       b.onclick=function(){if(G.coins>=s.price){G.coins-=s.price;G.owned.push(s.id);G.skin=s.id;save();renderShop();beep(990,.15);showShopMsg('Куплено: '+s.name+'!');}};}
     row.appendChild(pv);row.appendChild(info);row.appendChild(b);el.appendChild(row);
   });
   renderBoxCards();
 }
-/* --- пиксельный бокс (повышенная детализация + анимация) --- */
-function drawBoxCv(g,W,H,lid,base,mode,prog,t){
-  /* mode: 0 закрыт (покачивание), 1 тряска, 2 открыт (крышка летит) */
-  g.clearRect(0,0,W,H);
-  var cx=W/2, bw=W*0.62, bh=W*0.44;
-  var bob=mode===0?Math.sin(t*0.05)*W*0.02:0;
-  var shake=mode===1?(Math.sin(t*1.1)*W*0.04):0;
-  var x=cx-bw/2+shake, y=H*0.52+bob, u=bw/14;
-  g.imageSmoothingEnabled=false;
-  g.fillStyle='#1a1020';g.fillRect(x-2*u,y-2*u,bw+4*u,bh+4*u);
-  g.fillStyle=base;g.fillRect(x,y+bh*0.32,bw,bh*0.68);
-  g.fillStyle='rgba(255,255,255,.22)';g.fillRect(x,y+bh*0.32,bw,u*1.2);
-  g.fillStyle='rgba(0,0,0,.25)';g.fillRect(x,y+bh*0.32+u*1.2,bw,u*0.8);
-  /* лента */
-  g.fillStyle=lid;g.fillRect(x+bw*0.44,y+bh*0.32,bw*0.12,bh*0.68);
-  if(mode<2){
-    g.fillStyle=lid;g.fillRect(x,y,bw,bh*0.34);
-    g.fillStyle='rgba(0,0,0,.25)';g.fillRect(x,y+bh*0.34-u,bw,u);
-    g.fillStyle=lid;g.fillRect(x+bw*0.44,y,bw*0.12,bh*0.34);
-    drawCatPx(g,x+bw*0.5-bw*0.22,y-bw*0.16,0,bw*0.44/21);
+/* --- пиксельный бокс с мордой Фили --- */
+function drawBoxPixel(g,x,y,w,h,lid,base,open){
+  var u=w/14;
+  g.fillStyle='#1a1020';g.fillRect(x-2,y-2,w+4,h+4);
+  g.fillStyle=base;g.fillRect(x,y+h/3,w,h*2/3);
+  g.fillStyle='rgba(255,255,255,.25)';g.fillRect(x,y+h/3,w,u);
+  if(!open){
+    g.fillStyle=lid;g.fillRect(x,y,w,h/3);
+    g.fillStyle='rgba(0,0,0,.25)';g.fillRect(x,y+h/3-u,w,u);
+    g.fillStyle='#ffd34d';g.fillRect(x+w/2-u/2,y+h/3-u,u*1.4,u);
+    drawHeadPx(g,x+w/2-w*0.36,y-w*0.30,0,Math.floor(w*0.72));
   }else{
-    var lift=prog*bh*0.9, tilt=prog*0.5;
-    g.save();g.translate(x+bw/2,y+bh*0.1-lift);g.rotate(-tilt);
-    g.fillStyle=lid;g.fillRect(-bw/2,-bh*0.17,bw,bh*0.34);
-    g.fillStyle='rgba(0,0,0,.2)';g.fillRect(-bw/2,bh*0.17-u,bw,u);
-    g.fillStyle=lid;g.fillRect(-bw*0.06,-bh*0.17,bw*0.12,bh*0.34);
-    drawCatPx(g,-bw*0.22,-bh*0.16-bw*0.10,0,bw*0.44/21);
-    g.restore();
-    /* искры */
-    for(var i=0;i<7;i++){
-      var a=i/7*6.28+prog*2, rr=prog*W*0.34;
-      var sx=cx+Math.cos(a)*rr, sy=H*0.5+Math.sin(a)*rr*0.7;
-      g.fillStyle=i%2?'#ffd34d':'#ffffff';
-      g.fillRect(sx,sy,Math.max(3,u*0.7),Math.max(3,u*0.7));
-    }
+    g.fillStyle='rgba(0,0,0,.35)';g.fillRect(x+w*0.08,y-h*0.55,w*0.84,h/3);
+    g.fillStyle=lid;g.fillRect(x-w*0.06,y-h*0.5,w*0.5,h/3);
+    drawHeadPx(g,x+w/2-w*0.30,y-w*0.62,0,Math.floor(w*0.6));
+    g.fillStyle='rgba(255,255,255,.6)';
+    for(var i=0;i<5;i++)g.fillRect(x+Math.random()*w,y-h*0.9-Math.random()*h*0.4,u*0.5,u*0.5);
   }
 }
 function renderBoxCards(){
   var w=document.getElementById('boxwrap');w.innerHTML='';
   BOXES.forEach(function(B){
     var card=document.createElement('div');card.className='boxcard';
-    var bc=document.createElement('canvas');bc.width=140;bc.height=120;
+    var bc=document.createElement('canvas');bc.width=112;bc.height=110;
     bc.style.imageRendering='pixelated';
-    var c2=bc.getContext('2d');
-    var tt=0;
-    function anim(){
-      if(!document.body.contains(bc))return;
-      drawBoxCv(c2,140,120,B.lid,B.base,0,0,tt);tt++;
-      requestAnimationFrame(anim);
-    }
-    anim();
+    var ctx2=bc.getContext('2d');ctx2.imageSmoothingEnabled=false;
+    drawBoxPixel(ctx2,8,34,96,68,B.lid,B.base,false);
     var n=document.createElement('div');n.className='boxname';n.textContent=B.name;
-    var p=document.createElement('div');p.className='boxprice';p.textContent=B.price+' монет';
+    var p=document.createElement('div');p.className='boxprice';p.textContent=B.price+' 🪙';
     card.appendChild(bc);card.appendChild(n);card.appendChild(p);
     card.onclick=function(){openBox(B);};
     w.appendChild(card);
   });
 }
-var openBoxData=null,openedBox=false,boxAnimId=0,boxProg=0,boxT=0;
+/* --- открытие бокса --- */
+var openBoxData=null;
 function openBox(B){
-  if(G.coins<B.price){showShopMsg('Не хватает монет на этот бокс!');beep(180,.25);return;}
+  if(G.coins<B.price){showShopMsg('Не хватает 🪙 на этот бокс!');beep(180,.25);return;}
   G.coins-=B.price;save();renderShop();
-  openBoxData=B;openedBox=false;boxProg=0;
-  document.getElementById('boxtitle').textContent=B.name;
+  openBoxData=B;openedBox=false;
+  document.getElementById('boxtitle').textContent=B.name+' 🎁';
   document.getElementById('boxprize').textContent='';
   document.getElementById('boxhint').textContent='Тапни по боксу, чтобы открыть!';
   document.getElementById('boxclaim').style.display='none';
   document.getElementById('boxcancel').style.display='block';
   document.getElementById('ov_box').classList.add('show');
-  cancelAnimationFrame(boxAnimId);
-  (function anim(){boxT++;
-    drawBoxCv(document.getElementById('boxcv').getContext('2d'),200,200,B.lid,B.base,boxProg>0?2:0,boxProg,boxT);
-    boxAnimId=requestAnimationFrame(anim);})();
+  drawBoxState(false);
   beep(520,.1);
 }
-function drawPrize(pr){
-  var bc=document.getElementById('boxcv'),c2=bc.getContext('2d');
-  if(pr.type==='skin'){
-    var s=SKINS.find(function(x){return x.id===pr.id;});
-    document.getElementById('boxprize').innerHTML=s.name+'<br>'+rarBadge(s.rarity);
-    var sc=4,tt=0;
-    (function a(){if(tt<20){c2.save();c2.clearRect(0,0,200,200);
-      var sz=sc+(1-tt/20)*2;drawCatPx(c2,100-12*sz/2,60-10.5*sz/2,s.c,sz);
-      c2.restore();tt++;requestAnimationFrame(a);}})();
-  }else{
-    document.getElementById('boxprize').innerHTML='+'+pr.n+' монет!';
+var openedBox=false;
+function drawBoxState(open){
+  var bc=document.getElementById('boxcv'),ctx2=bc.getContext('2d');
+  ctx2.clearRect(0,0,140,140);ctx2.imageSmoothingEnabled=false;
+  var B=openBoxData;
+  if(!B)return;
+  drawBoxPixel(ctx2,10,52,120,84,B.lid,B.base,open);
+  if(open){
+    var r=boxResult;
+    if(r.type==='skin'){
+      var s=SKINS.find(function(x){return x.id===r.id;});
+      drawHeadPx(ctx2,44,18,s.c,52);
+      document.getElementById('boxprize').innerHTML='✨ '+s.name+'!<br>'+rarBadge(s.rarity);
+    }else{
+      document.getElementById('boxprize').innerHTML='🪙 +'+r.n+' монет!';
+      ctx2.fillStyle='#ffd34d';ctx2.font='20px monospace';ctx2.fillText('🪙',58,30);
+    }
   }
 }
 var boxResult=null;
@@ -838,45 +713,39 @@ function rollBox(B){
   }
   var s=cand[Math.floor(Math.random()*cand.length)];
   if(G.owned.indexOf(s.id)>=0){
-    var back=Math.max(10,Math.floor((s.price||60)/2));
+    var back=Math.max(15,Math.floor((s.price||60)/2));
     return {type:'coins',n:back,dup:s.name};
   }
   return {type:'skin',id:s.id};
 }
 function tryOpenBox(){
   if(openedBox||!openBoxData)return;
-  openedBox=true;boxProg=0.01;
+  openedBox=true;
   var bc=document.getElementById('boxcv');
   bc.classList.remove('boxshake');void bc.offsetWidth;bc.classList.add('boxshake');
   beep(300,.15,'sawtooth');
-  /* анимация открытия: тряска -> крышка летит -> приз */
-  var st=0;
-  (function anim(){
-    st++;
-    if(st<30){boxProg=0;boxT++;drawBoxCv(document.getElementById('boxcv').getContext('2d'),200,200,openBoxData.lid,openBoxData.base,1,0,boxT*3);}
-    else if(st<90){boxProg=(st-30)/60;boxT++;drawBoxCv(document.getElementById('boxcv').getContext('2d'),200,200,openBoxData.lid,openBoxData.base,2,boxProg,boxT);}
-    else{
-      boxResult=rollBox(openBoxData);
-      if(boxResult.type==='skin'){
-        G.owned.push(boxResult.id);G.skin=boxResult.id;
-        var s=SKINS.find(function(x){return x.id===boxResult.id;});
-        if(s.rarity==='legendary'||s.rarity==='mythic')rarJingle();else winJingle();
-      }else{
-        G.coins+=boxResult.n;winJingle();
-      }
-      save();drawPrize(boxResult);
-      document.getElementById('boxhint').textContent='';
-      document.getElementById('boxclaim').style.display='block';
-      document.getElementById('boxcancel').style.display='none';
-      renderShop();
-      return;
+  setTimeout(function(){
+    boxResult=rollBox(openBoxData);
+    if(boxResult.type==='skin'){
+      G.owned.push(boxResult.id);G.skin=boxResult.id;
+      var s=SKINS.find(function(x){return x.id===boxResult.id;});
+      if(s.rarity==='legendary'||s.rarity==='mythic')rarJingle();else winJingle();
+    }else{
+      G.coins+=boxResult.n;winJingle();
+      if(boxResult.dup)boxResult.dupText=boxResult.dup+' уже есть — вернули 🪙'+boxResult.n;
     }
-    requestAnimationFrame(anim);
-  })();
+    save();drawBoxState(true);
+    if(boxResult.type==='coins'&&boxResult.dup){
+      document.getElementById('boxprize').innerHTML='🪙 +'+boxResult.n+' монет!<br><small>'+boxResult.dupText+'</small>';
+    }
+    document.getElementById('boxhint').textContent='';
+    document.getElementById('boxclaim').style.display='block';
+    document.getElementById('boxcancel').style.display='none';
+    renderShop();
+  },550);
 }
 function closeBox(){
   document.getElementById('ov_box').classList.remove('show');
-  cancelAnimationFrame(boxAnimId);
   boxResult=null;openBoxData=null;
 }
 document.getElementById('boxcv').addEventListener('pointerdown',tryOpenBox);
@@ -892,17 +761,17 @@ function applyPromo(){
   var msg=document.getElementById('promomsg');
   if(!v){msg.textContent='Введи код!';msg.style.color='#ff5a5a';return;}
   var P=PROMOS[v];
-  if(!P){beep(180,.25);msg.textContent='Неверный код!';msg.style.color='#ff5a5a';return;}
+  if(!P){beep(180,.25);msg.textContent='Неверный код 😿';msg.style.color='#ff5a5a';return;}
   if(G.promos.indexOf(v)>=0){msg.textContent='Этот код уже использован!';msg.style.color='#ff8fab';return;}
   G.promos.push(v);
   if(P.type==='skin'){
     if(G.owned.indexOf(P.id)<0)G.owned.push(P.id);
     G.skin=P.id;
     var s=SKINS.find(function(x){return x.id===P.id;});
-    msg.textContent='Скин «'+s.name+'» открыт!';
+    msg.textContent='Скин «'+s.name+'» открыт! ✨';
     rarJingle();
   }else{
-    G.coins+=P.n;msg.textContent='+'+P.n+' монет!';
+    G.coins+=P.n;msg.textContent='🪙 +'+P.n+' монет!';
     winJingle();
   }
   save();renderShop();
@@ -911,9 +780,8 @@ function applyPromo(){
 function showShopMsg(t){var m=document.getElementById('shopmsg');m.textContent=t;setTimeout(function(){m.textContent='';},2500);}
 function takeGift(){
   var today=new Date().toDateString();
-  if(G.gift===today){msgBox('ПОДАРОК','Уже получен! Возвращайся завтра.');return;}
-  G.gift=today;G.coins+=30;save();beep(1040,.3);winJingle();
-  msgBox('ПОДАРОК ДНЯ','Получено 30 монет! Заходи завтра.');
+  if(G.gift===today){alert('Подарок уже получен! Возвращайся завтра 🎁');return;}
+  G.gift=today;G.coins+=50;save();beep(1040,.3);winJingle();alert('Получено 50 🪙! Заходи завтра!');
 }
 function renderHall(){
   var el=document.getElementById('halllist');
@@ -925,84 +793,27 @@ function renderHall(){
   });
 }
 function toggleHud(){G.hud=!G.hud;save();
-  document.getElementById('tghud').textContent=G.hud?'ВКЛ':'ВЫКЛ';}
+  document.getElementById('tghud').textContent=G.hud?'ВКЛ':'ВЫКЛ';
+  document.getElementById('hud').style.display=G.hud&&playing?'flex':'none';}
 
-/* ================= ИГРА: МИР, СТЕНЫ, КАМЕРА ================= */
-var WORLD_W=2200,WORLD_H=1400;
+/* ================= ИГРА ================= */
 var cv,ctx,playing=false,paused=false,raf=0;
-var P,E,parts,floats,walls=[],curLevel=0,timer,spawnT,boostT,boostCd,caught,combo,comboT,shake,inv,health,score_=0,maxCombo=1;
-var camX=0,camY=0;
+var P,E,parts,floats,curLevel=0,timer,spawnT,boostT,boostCd,caught,combo,comboT,shake,inv,health,score_=0,maxCombo=1;
 var keys={};
 var joy={active:false,id:null,bx:0,by:0,dx:0,dy:0,R:58};
-
-function insideWall(x,y,r){
-  for(var i=0;i<walls.length;i++){
-    var w=walls[i];
-    if(x>w.x-r&&x<w.x+w.w+r&&y>w.y-r&&y<w.y+w.h+r)return true;
-  }
-  return false;
-}
-function pushOut(o,r){
-  for(var i=0;i<walls.length;i++){
-    var w=walls[i];
-    var cx=Math.max(w.x,Math.min(o.x,w.x+w.w));
-    var cy=Math.max(w.y,Math.min(o.y,w.y+w.h));
-    var dx=o.x-cx,dy=o.y-cy,d2=dx*dx+dy*dy;
-    if(d2<r*r){
-      if(d2<0.001){
-        var l=o.x-w.x,rt=w.x+w.w-o.x,tp=o.y-w.y,bt=w.y+w.h-o.y;
-        var m=Math.min(l,rt,tp,bt);
-        if(m===l)o.x=w.x-r;else if(m===rt)o.x=w.x+w.w+r;
-        else if(m===tp)o.y=w.y-r;else o.y=w.y+w.h+r;
-      }else{
-        var d=Math.sqrt(d2);
-        o.x+=dx/d*(r-d);o.y+=dy/d*(r-d);
-      }
-    }
-  }
-}
-function genWalls(L){
-  walls=[];
-  var n=5+L.loc*2+Math.floor(L.idx/4);
-  var tries=0;
-  while(walls.length<n&&tries<200){
-    tries++;
-    var w=120+Math.random()*200,h=60+Math.random()*160;
-    var x=100+Math.random()*(WORLD_W-200-w);
-    var y=100+Math.random()*(WORLD_H-200-h);
-    /* не накрывать центр спавна и не пересекать другие стены */
-    if(Math.abs(x+w/2-WORLD_W/2)<220&&Math.abs(y+h/2-WORLD_H/2)<220)continue;
-    var ok=true;
-    for(var j=0;j<walls.length;j++){
-      var W2=walls[j];
-      if(x<W2.x+W2.w+80&&x+w+80>W2.x&&y<W2.y+W2.h+80&&y+h+80>W2.y){ok=false;break;}
-    }
-    if(ok)walls.push({x:x,y:y,w:w,h:h});
-  }
-}
-function freeSpot(){
-  for(var t=0;t<20;t++){
-    var x=60+Math.random()*(WORLD_W-120),y=60+Math.random()*(WORLD_H-120);
-    if(!insideWall(x,y,50))return{x:x,y:y};
-  }
-  return{x:WORLD_W/2,y:WORLD_H/2};
-}
 function startGame(li){
   curLevel=li;var L=LEVELS[curLevel];
   timer=L.time;caught=0;combo=0;comboT=0;shake=0;inv=0;boostT=0;boostCd=0;spawnT=.5;
   health=3;score_=0;maxCombo=1;
   parts=[];floats=[];E=[];
-  genWalls(L);
-  var sp=freeSpot();
-  P={x:sp.x,y:sp.y,sp:300,bob:0,look:1,tilt:0};
+  P={x:innerWidth/2,y:innerHeight/2,sp:290,bob:0,look:1,tilt:0};
   cv=document.getElementById('cv');cv.width=innerWidth;cv.height=innerHeight;
   ctx=cv.getContext('2d');ctx.imageSmoothingEnabled=false;
   document.querySelectorAll('.screen').forEach(function(e){e.classList.remove('active')});
   cv.style.display='block';document.body.classList.add('ingame');
-  document.getElementById('b_pause').style.display='block';
-  document.getElementById('b_boost').style.display='block';
+  document.getElementById('hud').style.display=G.hud?'flex':'none';
   playing=true;paused=false;
-  banner(L.fullname);beep(880,.15);
+  updHud();banner(L.fullname+'!');beep(880,.15);
   cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);
 }
 function restartGame(){document.getElementById('ov_over').classList.remove('show');startGame(curLevel);}
@@ -1013,10 +824,8 @@ function nextLevel(){
 }
 function quitToMenu(){playing=false;paused=false;joy.active=false;
   document.body.classList.remove('ingame');
-  document.getElementById('b_pause').style.display='none';
-  document.getElementById('b_boost').style.display='none';
   ['ov_pause','ov_over','ov_win','ov_err'].forEach(function(o){document.getElementById(o).classList.remove('show');});
-  cv.style.display='none';
+  cv.style.display='none';document.getElementById('hud').style.display='none';
   renderLevels();go('menu');}
 function pauseGame(){if(!playing)return;paused=true;joy.active=false;document.getElementById('ov_pause').classList.add('show');}
 function resumeGame(){paused=false;document.getElementById('ov_pause').classList.remove('show');}
@@ -1025,42 +834,41 @@ function boost(){if(boostCd>0||!playing||paused)return;boostT=5;boostCd=12;beep(
 function banner(t){var b=document.getElementById('banner');b.textContent=t;
   b.classList.remove('pop');void b.offsetWidth;b.style.opacity=1;b.classList.add('pop');
   setTimeout(function(){b.style.opacity=0;},1300);}
-
-function updHudNums(){/* счёт рисуется на канвасе */}
-
+function updHud(){
+  var L=LEVELS[curLevel];
+  var h='';
+  if(L.endless)h='🐭';else{for(var i=0;i<3;i++)h+=i<health?'❤️':'🖤';}
+  document.getElementById('hudl').textContent=h+' 🪙'+G.coins+' ⭐'+score_;
+  var r=L.endless?'⏱∞ 🐭'+caught:'⏱'+Math.max(0,Math.ceil(timer))+' 🐭'+caught+'/'+L.target;
+  if(combo>1)r+=' 🔥x'+combo;
+  document.getElementById('hudr').textContent=r;
+}
 function spawn(){
   var L=LEVELS[curLevel];
+  var edge=function(){return Math.random()<.5?-40:innerWidth+40;};
+  var yy=function(){return 60+Math.random()*(innerHeight-120);};
   var r=Math.random();
-  function edge(){
-    for(var t=0;t<15;t++){
-      var side=Math.floor(Math.random()*4);
-      var x=side<2?(Math.random()<.5?40:WORLD_W-40):60+Math.random()*(WORLD_W-120);
-      var y=side<2?60+Math.random()*(WORLD_H-120):(Math.random()<.5?40:WORLD_H-40);
-      if(!insideWall(x,y,50))return{x:x,y:y};
-    }
-    return{x:40,y:WORLD_H/2};
-  }
-  var p=edge();
-  if(r<0.62){
+  if(r<0.70){
     var gold=Math.random()<0.06;
-    E.push({t:gold?'g':'m',x:p.x,y:p.y,
+    E.push({t:gold?'g':'m',x:edge(),y:yy(),
       vx:(Math.random()-.5)*170*L.spd,vy:(Math.random()-.5)*170*L.spd,ph:Math.random()*6});
   }
-  else if(r<0.80)E.push({t:'f',x:p.x,y:p.y,
+  else if(r<0.84)E.push({t:'f',x:edge(),y:yy(),
     vx:(Math.random()-.5)*230*L.spd,vy:(Math.random()-.5)*230*L.spd});
-  else if(r<0.86)E.push({t:'c',x:p.x,y:p.y,
+  else if(r<0.885)E.push({t:'c',x:edge(),y:yy(),
     vx:(Math.random()-.5)*140,vy:(Math.random()-.5)*140,ph:Math.random()*6});
-  else if(r<0.91){
-    if(health<3)E.push({t:'h',x:p.x,y:p.y,vx:(Math.random()-.5)*110,vy:(Math.random()-.5)*110,ph:Math.random()*6});
-    else E.push({t:'f',x:p.x,y:p.y,vx:(Math.random()-.5)*230*L.spd,vy:(Math.random()-.5)*230*L.spd});
+  else if(r<0.93){
+    if(health<3)E.push({t:'h',x:edge(),y:yy(),vx:(Math.random()-.5)*110,vy:(Math.random()-.5)*110,ph:Math.random()*6});
+    else E.push({t:'f',x:edge(),y:yy(),vx:(Math.random()-.5)*230*L.spd,vy:(Math.random()-.5)*230*L.spd});
   }
-  else E.push({t:'d',x:p.x,y:p.y,vx:0,vy:0,
-    big:!!L.boss&&Math.random()<.45,ph:Math.random()*6});
+  else E.push({t:'d',x:edge(),y:yy(),vx:0,vy:0,
+    big:!!L.boss&&Math.random()<.4,ph:Math.random()*6});
 }
 function burst(x,y,col,n){
   for(var i=0;i<n;i++)parts.push({x:x,y:y,vx:(Math.random()-.5)*280,vy:(Math.random()-.5)*280-60,
     life:1,col:col});
 }
+/* переименовано из float — чтобы не конфликтовать ни с чем */
 function fx(x,y,t){floats.push({x:x,y:y,t:t,life:1});}
 
 function loop(){
@@ -1070,6 +878,7 @@ function loop(){
     if(playing||paused){draw();}
     raf=requestAnimationFrame(loop);
   }catch(e){
+    /* ИСПРАВЛЕНО: ошибка больше не останавливает игру навсегда */
     try{showErr(e.message||e);}catch(e2){}
     playing=false;
     try{quitToMenu();}catch(e3){}
@@ -1081,7 +890,7 @@ function update(dt){
   if(!L.endless){timer-=dt;if(timer<=0){gameOver('time');return;}}
   var mul=L.spd+(L.endless?caught*0.02:0);
   spawnT-=dt;
-  if(spawnT<=0){spawn();spawnT=Math.max(.22,1.0/mul);}
+  if(spawnT<=0){spawn();spawnT=Math.max(.2,1.0/mul);}
   if(boostT>0){
     boostT-=dt;
     parts.push({x:P.x+(Math.random()-.5)*20,y:P.y+(Math.random()-.5)*20,
@@ -1096,71 +905,57 @@ function update(dt){
     var len=Math.hypot(joy.dx,joy.dy);
     if(len>10){jdx=joy.dx/len;jdy=joy.dy/len;jmag=Math.min(1,len/joy.R);}
   }
-  if(keys.left||keys.a)jdx=-1,jmag=1;
-  if(keys.right||keys.d)jdx=1,jmag=1;
-  if(keys.up||keys.w)jdy=-1,jmag=1;
-  if(keys.down||keys.s)jdy=1,jmag=1;
+  if(keys.left)jdx=-1,jmag=1;if(keys.right)jdx=1,jmag=1;
+  if(keys.up)jdy=-1,jmag=1;if(keys.down)jdy=1,jmag=1;
   var sp=P.sp*(boostT>0?1.9:1)*Math.max(jmag,.35);
-  var nx=P.x+jdx*sp*dt,ny=P.y+jdy*sp*dt;
-  if(!insideWall(nx,P.y,34))P.x=nx;
-  if(!insideWall(P.x,ny,34))P.y=ny;
-  P.x=Math.max(40,Math.min(WORLD_W-40,P.x));
-  P.y=Math.max(40,Math.min(WORLD_H-40,P.y));
-  pushOut(P,34);
+  P.x+=jdx*sp*dt;P.y+=jdy*sp*dt;
+  P.x=Math.max(40,Math.min(innerWidth-40,P.x));
+  P.y=Math.max(50,Math.min(innerHeight-50,P.y));
   if(jdx!==0)P.look=jdx>0?1:-1;
   P.tilt+=((jdx*0.12)-P.tilt)*Math.min(1,dt*8);
   P.bob+=dt*(4+jmag*10);
   E.forEach(function(e){
     if(e.t==='d'){
       var ddx=P.x-e.x,ddy=P.y-e.y,dd=Math.hypot(ddx,ddy)||1;
-      var ds=(e.big?135:100)*mul;
-      var nx2=e.x+ddx/dd*ds*dt;
-      if(!insideWall(nx2,e.y,30))e.x=nx2;
-      var ny2=e.y+ddy/dd*ds*dt;
-      if(!insideWall(e.x,ny2,30))e.y=ny2;
-      e.ph+=dt*10;
-      e.flip=ddx<0;
+      var ds=(e.big?130:95)*mul;
+      e.x+=ddx/dd*ds*dt;e.y+=ddy/dd*ds*dt;e.ph+=dt*10;
     }else{
       e.ph+=dt*6;
       if(Math.random()<.012){e.vx=(Math.random()-.5)*220*mul;e.vy=(Math.random()-.5)*220*mul;}
-      var tx=e.x+e.vx*dt,ty=e.y+e.vy*dt;
-      if(insideWall(tx,e.y,20)){e.vx=-e.vx;tx=e.x;}
-      if(insideWall(e.x,ty,20)){e.vy=-e.vy;ty=e.y;}
-      e.x=tx;e.y=ty;
-      if(e.x<-60||e.x>WORLD_W+60||e.y<-60||e.y>WORLD_H+60)e.dead=true;
-      e.flip=e.vx<0;
+      e.x+=e.vx*dt;e.y+=e.vy*dt;
+      if(e.x<-70||e.x>innerWidth+70||e.y<-70||e.y>innerHeight+70)e.dead=true;
     }
-    var rad=e.big?80:52;
-    if(playing&&Math.hypot(e.x-P.x,e.y-P.y)<rad){
+    var rad=e.big?70:46;
+    if(Math.hypot(e.x-P.x,e.y-P.y)<rad){
       if(e.t==='m'||e.t==='g'){
         e.dead=true;caught++;combo++;maxCombo=Math.max(maxCombo,combo);comboT=2.2;
         var pts=e.t==='g'?50:10*combo;
-        var cn=e.t==='g'?3:1;
+        var cn=e.t==='g'?5:1;
         score_+=pts;G.coins+=cn;
         burst(e.x,e.y,e.t==='g'?'#ffd34d':'#c9a06a',e.t==='g'?22:12);
         beep(e.t==='g'?1100:500+combo*80,.08);
-        fx(e.x,e.y,e.t==='g'?'+3 монет':'+1');
+        fx(e.x,e.y,e.t==='g'?'+5🪙 +50':'+'+pts);
         if(!L.endless&&caught>=L.target){levelWin();return;}
       }
-      else if(e.t==='f'){e.dead=true;score_+=40;G.coins+=2;G.fish++;
-        burst(e.x,e.y,'#7ec8ff',18);beep(990,.12);fx(e.x,e.y,'+2');}
-      else if(e.t==='c'){e.dead=true;score_+=30;G.coins+=1;
-        if(!L.endless){timer=Math.min(timer+5,180);fx(e.x,e.y,'+5 сек');}
+      else if(e.t==='f'){e.dead=true;score_+=50;G.coins+=5;G.fish++;
+        burst(e.x,e.y,'#7ec8ff',18);beep(990,.12);fx(e.x,e.y,'+5🪙');}
+      else if(e.t==='c'){e.dead=true;score_+=30;G.coins+=2;
+        if(!L.endless){timer=Math.min(timer+6,120);fx(e.x,e.y,'+6 сек');}
         else fx(e.x,e.y,'+30');
         burst(e.x,e.y,'#7ee06a',14);beep(820,.12);}
       else if(e.t==='h'){e.dead=true;
-        if(health<3){health++;fx(e.x,e.y,'+1 жизнь');burst(e.x,e.y,'#ff5a7a',16);beep(760,.15);}
-        else{G.coins+=1;fx(e.x,e.y,'+1');burst(e.x,e.y,'#ff5a7a',10);beep(640,.1);}}
+        if(health<3){health++;fx(e.x,e.y,'+❤️');burst(e.x,e.y,'#ff5a7a',16);beep(760,.15);}
+        else{G.coins+=5;fx(e.x,e.y,'+5🪙');burst(e.x,e.y,'#ff5a7a',10);beep(640,.1);}}
       else if(e.t==='d'&&inv<=0){
         if(boostT>0){
-          e.dead=true;beep(740,.2);fx(P.x,P.y,'ОТПУГНУЛ!');
-          burst(e.x,e.y,'#ffb84d',16);}
+          e.x=(e.x<innerWidth/2?-80:innerWidth+80);beep(740,.2);fx(P.x,P.y,'ОТПОГНАЛ!');}
         else{inv=1.4;shake=1;burst(P.x,P.y,'#ff4040',18);beep(140,.3,'sawtooth');
           var f=document.getElementById('hurtflash');f.style.opacity=.5;
           setTimeout(function(){f.style.opacity=0;},200);}
       }
     }
   });
+  /* ИСПРАВЛЕНО: если уровень кончился внутри forEach — дальше ничего не делаем */
   if(!playing)return;
   E=E.filter(function(e){return !e.dead;});
   parts.forEach(function(p){p.x+=p.vx*dt;p.y+=p.vy*dt;p.life-=dt*1.6;p.vy+=300*dt;});
@@ -1168,14 +963,15 @@ function update(dt){
   if(parts.length>400)parts=parts.slice(-400);
   floats.forEach(function(f){f.y-=40*dt;f.life-=dt;});
   floats=floats.filter(function(f){return f.life>0;});
+  updHud();
 }
 function levelWin(){
   playing=false;save();
   if(!LEVELS[curLevel].endless&&curLevel+1<LEVELS.length)G.prog=Math.max(G.prog,curLevel+1);
-  var bonus=LEVELS[curLevel].endless?0:15;
+  var bonus=LEVELS[curLevel].endless?0:25;
   G.coins+=bonus;score_+=100;save();
-  document.getElementById('winstats').innerHTML='Очки: '+score_+'<br>Монеты: +'+bonus+
-    '<br>Мышей поймано: '+caught;
+  document.getElementById('winstats').innerHTML='⭐ Очки: '+score_+'<br>🪙 Монеты: +'+bonus+
+    '<br>🐭 Мышей поймано: '+caught;
   document.getElementById('ov_win').classList.add('show');
   winJingle();
 }
@@ -1184,151 +980,66 @@ function gameOver(reason){
   var rec=G.best.find(function(r){return r.mode===LEVELS[curLevel].fullname;});
   if(!rec||score_>rec.score){G.best.push({mode:LEVELS[curLevel].fullname,score:score_});
     G.best.sort(function(a,b){return b.score-a.score});G.best=G.best.slice(0,5);save();}
-  var msg=reason==='time'?'Время вышло!':'Силы кончились!';
-  document.getElementById('overstats').innerHTML=msg+'<br>Очки: '+score_+
-    '<br>Мышей: '+caught+'<br>Лучшее комбо: x'+(maxCombo>1?maxCombo:1);
+  var msg=reason==='time'?'⏱ Время вышло!':'💔 Силы кончились!';
+  document.getElementById('overstats').innerHTML=msg+'<br>⭐ Очки: '+score_+
+    '<br>🐭 Мышей: '+caught+'<br>🔥 Лучшее комбо: x'+(maxCombo>1?maxCombo:1);
   document.getElementById('ov_over').classList.add('show');
   loseJingle();
-}
-
-/* ================= ОТРИСОВКА ================= */
-function drawWalls(){
-  var L=LEVELS[curLevel];
-  walls.forEach(function(w){
-    ctx.fillStyle=L.wall;ctx.fillRect(w.x,w.y,w.w,w.h);
-    ctx.fillStyle=L.wall2;
-    for(var by=0;by<w.h;by+=28){
-      var off=(by/28)%2?14:0;
-      for(var bx=off;bx<w.w;bx+=28)ctx.fillRect(w.x+bx+2,w.y+by+2,24,24);
-    }
-    ctx.fillStyle='rgba(0,0,0,.35)';
-    ctx.fillRect(w.x,w.y+w.h-6,w.w,6);
-    ctx.fillStyle='rgba(255,255,255,.15)';ctx.fillRect(w.x,w.y,w.w,4);
-  });
-}
-function drawHUD(){
-  var L=LEVELS[curLevel];
-  ctx.save();
-  ctx.fillStyle='rgba(0,0,0,.5)';ctx.fillRect(0,0,cv.width,36);
-  ctx.imageSmoothingEnabled=false;
-  var palH={d:'#3a1020',r:'#ff5a7a'};
-  for(var i=0;i<3;i++){
-    if(L.endless){if(i===0)drawMap(ctx,MOUSE,{d:'#3a3a42',g:'#9aa0aa',w:WHITE,e:PUPIL,n:NOSE},6,7,2.6);}
-    else drawMap(ctx,HEART,i<health?palH:{d:'#444',r:'#555'},6+i*26,8,2.6);
-  }
-  drawMap(ctx,COIN,{d:'#8a6a10',y:'#ffd34d',w:'#fff3c4'},92,8,2.6);
-  ctx.fillStyle='#fff';ctx.font='11px "Press Start 2P", monospace';
-  ctx.fillText(G.coins,118,24);
-  drawMap(ctx,COIN,{d:'#8a6a10',y:'#ff8c00',w:'#ffe98a'},190,8,2.6);
-  ctx.fillText(score_,216,24);
-  var rx=cv.width-8;
-  ctx.textAlign='right';
-  drawMap(ctx,CLOCK,{d:'#223',w:'#dde2e8',n:'#556'},rx-70,8,2.6);
-  var tstr=L.endless?'∞':String(Math.max(0,Math.ceil(timer)))+'с';
-  ctx.fillText(tstr,rx-78,24);
-  drawMap(ctx,MOUSE,{d:'#3a3a42',g:'#9aa0aa',w:WHITE,e:PUPIL,n:NOSE},rx-46,7,2.4);
-  var mstr=L.endless?String(caught):caught+'/'+L.target;
-  ctx.fillText(mstr,rx-52,24);
-  ctx.textAlign='left';
-  ctx.restore();
-}
-function drawMiniMap(){
-  var mw=150,mh=Math.round(mw*WORLD_H/WORLD_W);
-  var ox=cv.width-mw-8,oy=cv.height-mh-8;
-  ctx.save();
-  ctx.globalAlpha=.75;
-  ctx.fillStyle='rgba(0,0,0,.6)';ctx.fillRect(ox-2,oy-2,mw+4,mh+4);
-  ctx.strokeStyle='#ffd34d';ctx.lineWidth=2;ctx.strokeRect(ox-2,oy-2,mw+4,mh+4);
-  ctx.fillStyle='#3a3a52';
-  walls.forEach(function(w){
-    ctx.fillRect(ox+w.x/WORLD_W*mw,oy+w.y/WORLD_H*mh,Math.max(2,w.w/WORLD_W*mw),Math.max(2,w.h/WORLD_H*mh));
-  });
-  ctx.fillStyle='#9aa0aa';
-  E.forEach(function(e){
-    if(e.t==='m'||e.t==='g')ctx.fillRect(ox+e.x/WORLD_W*mw-1.5,oy+e.y/WORLD_H*mh-1.5,3,3);
-  });
-  ctx.fillStyle='#ff4040';
-  E.forEach(function(e){
-    if(e.t==='d')ctx.fillRect(ox+e.x/WORLD_W*mw-2,oy+e.y/WORLD_H*mh-2,4,4);
-  });
-  ctx.fillStyle='#ffd34d';
-  ctx.fillRect(ox+P.x/WORLD_W*mw-2.5,oy+P.y/WORLD_H*mh-2.5,5,5);
-  ctx.restore();
 }
 function draw(){
   if(!ctx||!P)return;
   ctx.save();
-  /* камера */
-  camX=Math.max(0,Math.min(WORLD_W-cv.width,P.x-cv.width/2));
-  camY=Math.max(0,Math.min(WORLD_H-cv.height,P.y-cv.height/2));
-  if(shake>0){camX+=(Math.random()-.5)*14*shake;camY+=(Math.random()-.5)*14*shake;}
+  if(shake>0)ctx.translate((Math.random()-.5)*10*shake,(Math.random()-.5)*10*shake);
+  ctx.clearRect(-20,-20,cv.width+40,cv.height+40);
   var L=LEVELS[curLevel];
   var bg=L.bg||['#2d2d3f','#141420'];
   var grad=ctx.createLinearGradient(0,0,0,cv.height);
   grad.addColorStop(0,bg[0]);grad.addColorStop(1,bg[1]);
-  ctx.fillStyle=grad;ctx.fillRect(0,0,cv.width,cv.height);
-  ctx.translate(-camX,-camY);
-  /* пол */
-  ctx.fillStyle='rgba(255,255,255,.04)';
-  for(var gx=Math.floor(camX/48)*48;gx<camX+cv.width;gx+=48)
-    for(var gy=Math.floor(camY/48)*48;gy<camY+cv.height;gy+=48)
-      if(((gx+gy)/48)%2===0)ctx.fillRect(gx,gy,48,48);
-  /* границы мира */
-  ctx.strokeStyle='rgba(255,211,77,.4)';ctx.lineWidth=6;
-  ctx.strokeRect(3,3,WORLD_W-6,WORLD_H-6);
-  drawWalls();
+  ctx.fillStyle=grad;ctx.fillRect(-20,-20,cv.width+40,cv.height+40);
+  ctx.fillStyle='rgba(0,0,0,.35)';ctx.fillRect(-20,cv.height-46,cv.width+40,46);
+  for(var gx=0;gx<cv.width;gx+=24)for(var gy=cv.height-46;gy<cv.height;gy+=24)
+    if((gx+gy)%48===0){ctx.fillStyle='rgba(255,255,255,.05)';ctx.fillRect(gx,gy,24,24);}
   E.forEach(function(e){
     var bob=Math.sin(e.ph)*4;
     if(e.t==='m'||e.t==='g'){
-      var pal={d:'#3a3a42',g:e.t==='g'?'#ffd34d':'#9aa0aa',w:WHITE,e:PUPIL,n:NOSE};
-      ctx.save();ctx.translate(e.x,e.y+bob);
-      drawMap(ctx,MOUSE,pal,-24,-21,4,e.flip);
+      var s=40;ctx.save();ctx.translate(e.x,e.y+bob);ctx.rotate(Math.sin(e.ph*2)*.2);
+      drawHeadPx(ctx,-s/2,-s/2,e.t==='g'?6:Math.floor((e.x+e.y)/120)%6,40);
       if(e.t==='g'){ctx.fillStyle='#ffd34d';
-        for(var sp2=0;sp2<3;sp2++)ctx.fillRect(-20+Math.random()*40,-28+Math.random()*8,4,4);}
-      ctx.restore();
+        for(var sp2=0;sp2<3;sp2++)ctx.fillRect(-20+Math.random()*40,-24+Math.random()*8,3,3);}
+      ctx.fillStyle='#9a8fbd';ctx.fillRect(-s/2,s/2-4,s,4);ctx.restore();
     }else if(e.t==='f'){
-      var palF={d:'#2a6fd6',b:'#7ec8ff',w:WHITE,e:'#1d2026'};
-      ctx.save();ctx.translate(e.x,e.y+bob);
-      drawMap(ctx,FISH,palF,-20,-12,4,e.flip);
-      ctx.strokeStyle='rgba(126,200,255,.6)';ctx.lineWidth=3;
-      ctx.strokeRect(-24,-16,48,28);
-      ctx.restore();
-    }else if(e.t==='h'){
-      ctx.save();ctx.translate(e.x,e.y+bob);
-      drawMap(ctx,HEART,{d:'#3a1020',r:'#ff5a7a'},-16,-14,4,false);
-      ctx.restore();
-    }else if(e.t==='c'){
-      ctx.save();ctx.translate(e.x,e.y+bob);
-      drawMap(ctx,CLOCK,{d:'#223',w:'#dde2e8',n:'#556'},-16,-16,4,false);
-      ctx.restore();
+      var s2=44;ctx.save();ctx.translate(e.x,e.y+bob);
+      drawHeadPx(ctx,-s2/2,-s2/2,3,44);
+      ctx.strokeStyle='#7ec8ff';ctx.lineWidth=3;ctx.strokeRect(-s2/2-4,-s2/2-4,s2+8,s2+8);ctx.restore();
+    }else if(e.t==='h'||e.t==='c'){
+      ctx.save();ctx.translate(e.x,e.y+bob);ctx.rotate(Math.sin(e.ph)*.3);
+      ctx.font='34px serif';ctx.textAlign='center';
+      ctx.fillText(e.t==='h'?'❤️':'⏱',0,12);
+      ctx.textAlign='left';ctx.restore();
     }else{
-      var s3=e.big?8:5;
-      ctx.save();ctx.translate(e.x,e.y+Math.abs(Math.sin(e.ph))*6);
-      var palD={d:'#241a10',b:'#8B4513',w:WHITE,e:'#1d2026',n:'#1a1020',m:'#3a2410'};
-      drawMap(ctx,DOG,palD,-8*s3/2,-12*s3/2,s3,e.flip);
-      ctx.fillStyle='#fff';ctx.font=Math.floor(s3*5)+'px monospace';
-      ctx.fillText('!',8*s3/2,-8*s3/2-6);
-      ctx.restore();
+      var s3=e.big?110:64;ctx.save();ctx.translate(e.x,e.y+Math.abs(Math.sin(e.ph))*6);
+      drawHeadPx(ctx,-s3/2,-s3/2,5,s3);
+      ctx.fillStyle='#fff';ctx.font=Math.floor(s3*.4)+'px monospace';
+      ctx.fillText('❗',s3/2-6,-s3/2-8);ctx.restore();
     }
   });
   parts.forEach(function(p){ctx.globalAlpha=Math.max(0,p.life);ctx.fillStyle=p.col;
     ctx.fillRect(p.x,p.y,7,7);ctx.globalAlpha=1;});
-  ctx.font='13px "Press Start 2P", monospace';
+  ctx.font='14px "Press Start 2P", monospace';
   floats.forEach(function(f){ctx.globalAlpha=Math.max(0,f.life);ctx.fillStyle='#ffd34d';
     ctx.fillText(f.t,f.x,f.y);ctx.globalAlpha=1;});
-  var cs=84,pbob=Math.abs(Math.sin(P.bob))*4;
+  var cs=76,pbob=Math.abs(Math.sin(P.bob))*4;
   if(inv>0&&Math.floor(inv*10)%2===0)ctx.globalAlpha=.4;
   ctx.save();ctx.translate(P.x,P.y-cs/2-pbob);ctx.rotate(P.tilt||0);
-  drawCatPx(ctx,-cs/2/2.2,-cs*0.05,skinCoat(),cs/24/1.18,P.look<0);
+  drawHeadPx(ctx,-cs/2,0,skinCoat(),cs);
   ctx.restore();
   ctx.globalAlpha=1;
   if(boostT>0){ctx.strokeStyle='#ffd34d';ctx.lineWidth=4;
     ctx.strokeRect(P.x-cs/2-8,P.y-cs/2-8-pbob,cs+16,cs+16);}
   if(joy.active)drawJoystick();
   ctx.restore();
-  if(playing){drawHUD();drawMiniMap();}
-  if(combo>1){ctx.fillStyle='#ff8c00';ctx.font='18px "Press Start 2P", monospace';
-    ctx.textAlign='center';ctx.fillText('КОМБО x'+combo,cv.width/2,cv.height-16);ctx.textAlign='left';}
+  if(combo>1){ctx.fillStyle='#ff8c00';ctx.font='20px "Press Start 2P", monospace';
+    ctx.textAlign='center';ctx.fillText('🔥 КОМБО x'+combo,cv.width/2,cv.height-20);ctx.textAlign='left';}
 }
 function drawJoystick(){
   var R=joy.R;
@@ -1336,8 +1047,20 @@ function drawJoystick(){
   ctx.beginPath();ctx.arc(joy.bx,joy.by,R,0,7);ctx.fill();ctx.globalAlpha=1;
   ctx.strokeStyle='#ffd34d';ctx.lineWidth=3;ctx.setLineDash([8,6]);
   ctx.beginPath();ctx.arc(joy.bx,joy.by,R,0,7);ctx.stroke();ctx.setLineDash([]);
+  ctx.fillStyle='rgba(255,211,77,.7)';
+  var ax=joy.bx+R+10,ay=joy.by;
+  ctx.fillRect(ax-4,ay-2,8,4);
+  ctx.fillRect(joy.bx-R-10-4,ay-2,8,4);
   var kx=joy.bx+joy.dx,ky=joy.by+joy.dy;
-  drawCatPx(ctx,kx-20,ky-17.5,skinCoat(),40/24/1.18,false);
+  var ks=40;
+  drawHeadPx(ctx,kx-ks/2,ky-ks/2,skinCoat(),ks);
+  if(Math.hypot(joy.dx,joy.dy)>R*.8){
+    ctx.fillStyle='#ffd34d';
+    for(var i=0;i<4;i++){
+      var a=Math.atan2(joy.dy,joy.dx)+Math.PI/2*(i%2?1:-1);
+      ctx.fillRect(kx+Math.cos(a)*26-2,ky+Math.sin(a)*26-2,4,4);
+    }
+  }
 }
 function skinCoat(){var s=SKINS.find(function(x){return x.id===G.skin;});return s?s.c:0;}
 
@@ -1346,7 +1069,7 @@ addEventListener('pointerdown',function(e){
   try{
     var t=e.target;
     if(!t||!t.closest)return;
-    if(playing&&!paused&&!t.closest('.hbtn')&&!t.closest('.overlay')&&!t.closest('.screen')){
+    if(playing&&!paused&&!t.closest('#hud')&&!t.closest('.overlay')&&!t.closest('.screen')){
       joy.active=true;joy.id=e.pointerId;joy.bx=e.clientX;joy.by=e.clientY;joy.dx=0;joy.dy=0;
     }
   }catch(err){}
@@ -1361,31 +1084,20 @@ addEventListener('pointermove',function(e){
 function joyEnd(e){if(joy.active&&e.pointerId===joy.id)joy.active=false;}
 addEventListener('pointerup',joyEnd);
 addEventListener('pointercancel',joyEnd);
-/* ПК: WASD + стрелки */
 addEventListener('keydown',function(e){
-  var k=e.key.toLowerCase();
-  if(k==='arrowleft'||k==='a'||k==='ф')keys.left=true;
-  if(k==='arrowright'||k==='d'||k==='в')keys.right=true;
-  if(k==='arrowup'||k==='w'||k==='ц')keys.up=true;
-  if(k==='arrowdown'||k==='s'||k==='ы')keys.down=true;
-  if(e.key===' '&&playing&&!paused)boost();
-  if((k==='p'||k==='escape')&&playing){paused?resumeGame():pauseGame();}
-});
+  if(e.key==='ArrowLeft')keys.left=true;if(e.key==='ArrowRight')keys.right=true;
+  if(e.key==='ArrowUp')keys.up=true;if(e.key==='ArrowDown')keys.down=true;});
 addEventListener('keyup',function(e){
-  var k=e.key.toLowerCase();
-  if(k==='arrowleft'||k==='a'||k==='ф')keys.left=false;
-  if(k==='arrowright'||k==='d'||k==='в')keys.right=false;
-  if(k==='arrowup'||k==='w'||k==='ц')keys.up=false;
-  if(k==='arrowdown'||k==='s'||k==='ы')keys.down=false;
-});
-addEventListener('contextmenu',function(e){if(playing)e.preventDefault();});
+  if(e.key==='ArrowLeft')keys.left=false;if(e.key==='ArrowRight')keys.right=false;
+  if(e.key==='ArrowUp')keys.up=false;if(e.key==='ArrowDown')keys.down=false;});
+/* ИСПРАВЛЕНО: при повороте экрана кот возвращается в границы поля */
 addEventListener('resize',function(){
   if(!cv)return;
   cv.width=innerWidth;cv.height=innerHeight;
   if(ctx)ctx.imageSmoothingEnabled=false;
   if(P){
-    P.x=Math.max(40,Math.min(WORLD_W-40,P.x));
-    P.y=Math.max(40,Math.min(WORLD_H-40,P.y));
+    P.x=Math.max(40,Math.min(innerWidth-40,P.x));
+    P.y=Math.max(50,Math.min(innerHeight-50,P.y));
   }
 });
 
@@ -1395,14 +1107,41 @@ addEventListener('resize',function(){
   g.imageSmoothingEnabled=false;var t=0;
   function anim(){
     try{
-      g.clearRect(0,0,144,126);
-      var b=Math.abs(Math.sin(t*.06))*6;
-      drawCatPx(g,6,8-b,0,6);
+      g.clearRect(0,0,96,96);
+      var b=Math.abs(Math.sin(t*.06))*5;
+      drawHeadPx(g,10,8-b,0,76);
       t++;requestAnimationFrame(anim);
     }catch(e){}
   }
   anim();
 })();
+
+/* ================= ЛЕТАЮЩИЕ ДЕКОРАЦИИ ================= */
+(function(){
+  var em=['🐾','🧶','🐟','⭐','🐭','🎁'];
+  for(var i=0;i<12;i++){
+    var d=document.createElement('div');d.className='float';
+    d.textContent=em[i%em.length];
+    d.style.left=(Math.random()*96)+'vw';
+    d.style.animationDuration=(9+Math.random()*10)+'s';
+    d.style.animationDelay=(-Math.random()*14)+'s';
+    d.style.fontSize=(14+Math.random()*18)+'px';
+    document.body.appendChild(d);
+  }
+})();
+
+/* ================= КНОПКА БЛАГОДАРНОСТИ В УГЛУ ================= */
+(function(){
+  var a=document.createElement('a');
+  a.id='thanks';a.href='https://tips.tips/000495577';a.target='_blank';
+  a.textContent='💰 БЛАГОДАРНОСТЬ';
+  a.onclick=function(){beep(990,.12);};
+  document.body.appendChild(a);
+})();
+
+(function(){var f=document.createElement('div');f.id='sig';document.body.appendChild(f);})();
+setInterval(function(){var s=document.getElementById('sig');
+  if(s)s.textContent='by flaykss27 🐾 · 🪙'+G.coins;},2000);
 </script>
 </body>
 </html>
