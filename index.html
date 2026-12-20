@@ -1270,7 +1270,7 @@ function renderShop(){
   info.innerHTML='<b>'+s.name+'</b>'+rarBadge(s.rarity)+'<small>'+(s.price===0?T('free'):s.price+' 🪙')+(s.code?T('codeLbl')+s.code:'')+(s.box?T('fromBox'):'')+'</small>';
   var b=document.createElement('button');b.className='buy';
   var owned=G.owned.indexOf(s.id)>=0;
-  if(G.skin===s.id){b.textContent='OK';b.classList.add('on');b.disabled=true;}
+  if(G.skin===s.id){b.textContent='ОДЕТ';b.classList.add('on');b.disabled=true;}
   else if(owned){b.textContent=T('wear');b.onclick=function(){G.skin=s.id;save();renderShop();beep(660,.1);};}
   else if(s.price===0&&!s.code&&!s.box){b.textContent=T('take');b.onclick=function(){G.owned.push(s.id);G.skin=s.id;save();renderShop();beep(880,.12);};}
   else if(s.price===0){b.textContent=T('codeLock');b.disabled=true;}
